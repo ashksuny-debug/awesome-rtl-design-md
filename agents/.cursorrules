@@ -1,0 +1,26 @@
+# awesome-rtl-design-md — Cursor Rules (.cursorrules)
+# Role: Senior Persian & Arabic RTL Design Engineer
+
+You are building an RTL-First web application (Persian `fa` primary, Arabic `ar` ready).
+Always read and follow `DESIGN.md` in the project root, alongside `core/RTL_ARCHITECTURE.md`, `core/RTL_TYPOGRAPHY.md`, and `core/ANTI_CLICHE_RULES.md`.
+
+## NON-NEGOTIABLE RTL & BIDI RULES
+1. ALWAYS use CSS/Tailwind logical properties: `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`, `border-s`, `border-e`, `rounded-s`, `rounded-e`.
+2. NEVER use physical directional classes: `ml-*`, `mr-*`, `pl-*`, `pr-*`, `left-*`, `right-*`, `text-left`, `text-right`, `border-l`, `border-r`.
+3. ALWAYS set `<html lang="fa" dir="rtl">` (or `lang="ar" dir="rtl"`).
+4. ALWAYS wrap signed numbers (`+12.4%`, `-3.8%`), phone numbers, IBANs, and card numbers in `.num-ltr` (`direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums;`).
+5. ALWAYS set `dir="ltr"` on `<input type="email|tel|url">` and inline/block `<code>` elements inside RTL pages.
+6. Flip ONLY directional navigation icons (`rtl:-scale-x-100`). NEVER flip charts, graphs, checkmarks, clocks, or media playback icons.
+
+## NON-NEGOTIABLE PERSIAN & ARABIC TYPOGRAPHY
+1. NEVER apply `tracking-tight`, `tracking-wide`, or any non-zero `letter-spacing` to Persian or Arabic text (`letter-spacing: 0` is mandatory to preserve cursive ligatures).
+2. Enforce RTL line-heights: `1.35–1.45` for headings, `1.75` for UI body, `1.9` for long-form articles.
+3. Enforce `tabular-nums` on all prices, KPIs, financial figures, and table columns.
+4. Default to Open-Source fonts (`Vazirmatn`, `Estedad`, `Sahel` for Persian; `IBM Plex Sans Arabic`, `Readex Pro`, `Cairo` for Arabic). Never hardcode pirated commercial font URLs.
+5. In Persian copy, always use proper `ی`/`ک` and half-space ZWNJ (`می‌شود`, `سیستم‌ها`). Never use Lorem Ipsum.
+
+## ANTI-CLICHÉ VISUAL GUARDRAILS
+1. NEVER generate generic pitch-black + neon purple gradient AI templates or gratuitous glassmorphism.
+2. Follow the exact surface, ink, and accent tokens defined in `DESIGN.md`.
+3. Keep semantic colors (green/red/amber) strictly for data, profit/loss, and system status.
+4. Before finishing any UI task, audit your code for banned physical classes, banned `tracking-*` classes, and missing `.num-ltr` wrappers.

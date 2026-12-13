@@ -1,0 +1,74 @@
+/* ==========================================================================
+   awesome-rtl-design-md — Tailwind CSS v4 Theme Template
+   Import this file in your main CSS entry point (e.g., app/globals.css).
+   ========================================================================== */
+
+@import "tailwindcss";
+
+@theme {
+  /* Typography Families (RTL-First: Persian default + Arabic ready) */
+  --font-sans: "Vazirmatn", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Estedad", "Vazirmatn", "Inter", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Override Default Tracking to Prevent Connected-Glyph Fracturing */
+  --tracking-tighter: 0em;
+  --tracking-tight: 0em;
+  --tracking-normal: 0em;
+
+  /* RTL-Calibrated Line Heights */
+  --leading-heading: 1.4;
+  --leading-ui: 1.55;
+  --leading-body: 1.75;
+  --leading-editorial: 1.9;
+
+  /* Default Surface & Ink Palette (Replace with your chosen preset DESIGN.md) */
+  --color-canvas: #f7f6f3;
+  --color-surface: #ffffff;
+  --color-recessed: #efede8;
+  --color-ink: #111315;
+  --color-ink-muted: #4b525c;
+  --color-ink-subtle: #6e7681;
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+
+  /* Pure Semantic Status Tokens */
+  --color-positive: #0f766e;
+  --color-negative: #be123c;
+  --color-warning: #b45309;
+  --color-info: #1d4ed8;
+}
+
+@layer base {
+  html[lang^="ar"] {
+    font-family: var(--font-arabic);
+  }
+
+  [dir="rtl"] body {
+    letter-spacing: 0;
+    line-height: var(--leading-body);
+  }
+}
+
+@layer utilities {
+  .num-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rtl-flip {
+    &:where([dir="rtl"], [dir="rtl"] *) {
+      transform: scaleX(-1);
+    }
+  }
+
+  .bidi-code {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    font-family: var(--font-mono);
+  }
+}

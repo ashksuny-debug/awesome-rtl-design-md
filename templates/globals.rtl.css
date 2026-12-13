@@ -1,0 +1,121 @@
+/* ==========================================================================
+   awesome-rtl-design-md — Base RTL & BiDi Stylesheet (globals.rtl.css)
+   Works with plain CSS, Tailwind v3, and Tailwind v4.
+   ========================================================================== */
+
+:root {
+  /* Default Open-Source Font Stacks (Override with your licensed font if owned) */
+  --font-sans-fa: "Vazirmatn", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display-fa: "Estedad", "Vazirmatn", "Inter", system-ui, sans-serif;
+  --font-sans-ar: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Direction Factor for Directional Animations */
+  --dir-factor: 1;
+
+  /* Base Semantic Surfaces (Override per preset DESIGN.md) */
+  --surface-canvas: #f7f6f3;
+  --surface-elevated: #ffffff;
+  --surface-recessed: #efede8;
+  --border-hairline: rgba(17, 19, 21, 0.09);
+
+  /* Ink Hierarchy */
+  --ink-primary: #111315;
+  --ink-secondary: #4b525c;
+  --ink-tertiary: #6e7681;
+
+  /* Pure Semantic Status Colors (Data & State Only) */
+  --status-positive: #0f766e;
+  --status-negative: #be123c;
+  --status-warning: #b45309;
+  --status-info: #1d4ed8;
+}
+
+[dir="rtl"] {
+  --dir-factor: -1;
+}
+
+/* Locale-Aware Font Binding */
+html[lang^="fa"] {
+  font-family: var(--font-sans-fa);
+}
+
+html[lang^="ar"] {
+  font-family: var(--font-sans-ar);
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Non-Negotiable Rule: Zero letter-spacing on connected Persian/Arabic scripts */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6,
+[dir="rtl"] p,
+[dir="rtl"] li,
+[dir="rtl"] a,
+[dir="rtl"] button,
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] label,
+[dir="rtl"] span {
+  letter-spacing: 0 !important;
+}
+
+/* Standard Persian/Arabic Heading Vertical Rhythm */
+[dir="rtl"] h1 {
+  font-family: var(--font-display-fa);
+  line-height: 1.35;
+}
+
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  font-family: var(--font-display-fa);
+  line-height: 1.45;
+}
+
+/* Mandatory BiDi Isolation for Signed Numbers, Deltas, Phones, IBANs */
+.num-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mandatory Tabular Numerals for Tables, KPIs, and Prices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Directional Icon Mirroring (Apply ONLY to directional arrows/chevrons/flows) */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Explicit LTR Protection for Inline Code & Code Blocks Inside RTL Pages */
+[dir="rtl"] code,
+[dir="rtl"] pre {
+  font-family: var(--font-mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+/* LTR Inputs inside RTL Forms (Email, Phone, URL, OTP, IBAN) */
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="url"],
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] input.input-ltr {
+  direction: ltr;
+  text-align: left;
+}
