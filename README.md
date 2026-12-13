@@ -1,10 +1,11 @@
 # awesome-rtl-design-md
 
-> **The Open-Source, Agent-Agnostic Design System Registry (`DESIGN.md`) Built RTL-First for Persian (`fa`) & Arabic (`ar`) Web Products.**
+> **The Open-Source, Agent-Agnostic `DESIGN.md` Registry, Universal RTL Adapter, Linter & Live Playground Built RTL-First for Persian (`fa`) & Arabic (`ar`) Web Products.**
 >
-> **مخزن متن‌باز، استاندارد و مستقل از ایجنت (`DESIGN.md`) ویژه وب‌سایت‌ها و محصولات دیجیتال فارسی و راست‌به‌چپ (با زیرساخت آماده عربی).**
+> **مخزن متن‌باز، استاندارد و مستقل از ایجنت (`DESIGN.md`) ویژه وب‌سایت‌ها و محصولات دیجیتال فارسی و راست‌به‌چپ (با زیرساخت آماده عربی + مبدل خودکار کل اکوسیستم `awesome-design-md`).**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Spec: DESIGN.md YAML](https://img.shields.io/badge/Spec-DESIGN.md%20YAML%201.0-2563eb.svg)](#presets-catalog-v120--کاتالوگ-پریست‌ها)
 [![RTL-First](https://img.shields.io/badge/Direction-RTL--First-0f766e.svg)](#repository-architecture--معماری-مخزن)
 [![Locales](https://img.shields.io/badge/Locales-fa%20%7C%20ar--ready-1d4ed8.svg)](#language-scope--گستره-زبانی)
 
@@ -19,15 +20,18 @@ AI coding agents (**Hermes Agent**, **Antigravity**, **OpenCode**, **OpenBot**, 
 - Broken BiDi numbers (`-12.4%` rendering as `12.4%-`) and unaligned currency tables.
 - Generic "dark mode + neon purple glow" AI-slop aesthetics.
 
-Inspired by [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md), **`awesome-rtl-design-md`** is not a raw translation of LTR templates—it is an **RTL-First design engineering engine** built around strict logical CSS, cursive-script typography, license-clean Persian & Arabic font registries, and anti-cliché visual presets.
+Inspired by [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (adopting the machine-readable **YAML Frontmatter + Markdown Rationale** specification) and battle-tested in production Persian fintech & SaaS apps, **`awesome-rtl-design-md`** gives you:
+1. **5 Hand-Crafted RTL-First Flagship Presets** ready to drop in.
+2. **Universal LTR-to-RTL Adapter (`scripts/rtl-adapt.mjs`)** — convert **any** of the 69+ brand `DESIGN.md` files from `VoltAgent/awesome-design-md` into clean Persian/Arabic RTL in 5 seconds.
+3. **Zero-Dependency RTL Linter (`scripts/rtl-lint.mjs`)** for CI and AI agent QA gates.
+4. **3-in-1 Adaptive Experience Modes (`Guided` / `Pro` / `Executive`)** & **Anti-Amnesia Execution Playbook**.
+5. **Live Interactive Showcase (`index.html`)** ready for GitHub Pages.
 
 <div dir="rtl">
 
 ### خلاصه فارسی
 
-مدل‌های هوش مصنوعی به‌طور پیش‌فرض انگلیسی و چپ‌به‌راست (LTR) فکر می‌کنند و هنگام ساخت رابط کاربری فارسی بارها دچار خطاهای تکراری می‌شوند: استفاده از کلاس‌های فیزیکی (`ml-`، `mr-`)، شکستن حروف متصل فارسی با `tracking-tight`، به‌هم‌ریختگی علامت منفی/مثبت در اعداد و ظاهر کلیشه‌ای «تم تیره + بنفش نئونی».
-
-**`awesome-rtl-design-md`** یک مرجع استاندارد و **Agent-Agnostic** است که با معماری **RTL-First** (فارسی کامل در نسخه اول + زیرساخت آماده عربی) به هر ایجنت کدنویسی یاد می‌دهد دیزاین‌سیستم‌ها، UI و تجربه کاربری (UX) بومی، دقیق و غیرکلیشه‌ای تولید کند.
+**`awesome-rtl-design-md`** یک کیت کامل و مستقل از ایجنت برای طراحی و مهندسی رابط کاربری فارسی و راست‌به‌چپ (با زیرساخت آماده عربی) است. علاوه بر ۵ پریست دست‌ساز با هدر YAML استاندارد، ابزار **`scripts/rtl-adapt.mjs`** به شما اجازه می‌دهد **هر فایل `DESIGN.md` از مخزن `VoltAgent/awesome-design-md`** (مثل Linear، Stripe، Apple، Vercel، Notion و...) را در ۵ ثانیه به نسخه بومی فارسی/عربی تبدیل کنید، و با **`scripts/rtl-lint.mjs`** خروجی ایجنت را به‌طور خودکار تست کنید.
 
 </div>
 
@@ -35,12 +39,31 @@ Inspired by [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-d
 
 ## 5-Second Quickstart / شروع سریع ۵ ثانیه‌ای
 
-1. **Pick a preset** from [`presets/`](./presets/) (e.g., `presets/fintech-institutional/DESIGN.md`) and copy it to your project root as `DESIGN.md`.
-2. **Copy the core RTL rules** from [`core/`](./core/) into your repo (e.g., `docs/design-system/`).
-3. **Install your agent adapter** from the table below.
-4. **Import the base CSS tokens** from [`templates/globals.rtl.css`](./templates/globals.rtl.css) or [`templates/tailwind.v4.theme.css`](./templates/tailwind.v4.theme.css).
-5. **Prompt your agent:**
-   > *"Build the dashboard following `DESIGN.md` and the non-negotiable RTL/typography rules in `core/`."*
+### Option A — Use a Hand-Crafted RTL Preset
+1. Copy any preset from [`presets/`](./presets/) (e.g., `presets/fintech-institutional/DESIGN.md`) to your project root as `DESIGN.md`.
+2. Copy [`core/`](./core/) and your agent adapter from [`agents/`](./agents/) (see compatibility table below).
+3. Import [`templates/globals.rtl.css`](./templates/globals.rtl.css) or [`templates/tailwind.v4.theme.css`](./templates/tailwind.v4.theme.css).
+
+### Option B — Convert ANY Foreign `DESIGN.md` (`VoltAgent/awesome-design-md`) to Persian/Arabic RTL
+```bash
+node scripts/rtl-adapt.mjs \
+  https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/linear/DESIGN.md \
+  --out ./DESIGN.md \
+  --locale fa \
+  --font-style ui
+```
+See the complete step-by-step guide in [`docs/RTL_ADAPT_GUIDE.md`](./docs/RTL_ADAPT_GUIDE.md).
+
+### Final QA Gate (After Your Agent Writes UI Code)
+```bash
+node scripts/rtl-lint.mjs src
+```
+
+---
+
+## Live Interactive Showcase (GitHub Pages Ready)
+
+Open [`index.html`](./index.html) locally—or enable **GitHub Pages** (`Settings -> Pages -> Deploy from main / root`)—to switch live between all 5 presets, Light/Dark themes, 3-in-1 adaptive density modes (`Guided` / `Pro` / `Executive`), and Persian (`fa`) / Arabic (`ar`).
 
 ---
 
@@ -65,34 +88,42 @@ Inspired by [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-d
 
 ```text
 awesome-rtl-design-md/
-├── AGENTS.md                                      # Universal agent rules (OpenCode, OpenBot, Codex, OpenClaw, Hermes, Aider)
-├── README.md                                      # Bilingual overview & 5-second quickstart
+├── index.html                                     # Live Interactive Showcase (GitHub Pages ready)
+├── AGENTS.md                                      # Universal agent rules (OpenCode, OpenBot, Codex, OpenClaw, Hermes)
+├── README.md                                      # Bilingual overview & quickstart
 ├── CONTRIBUTING.md                                # Bilingual PR guide & RTL quality gates
 ├── LICENSE                                        # MIT License
-├── core/                                          # Non-negotiable RTL, BiDi, Typography & Anti-Cliché rules
+├── docs/
+│   └── RTL_ADAPT_GUIDE.md                         # Step-by-step guide to adapting any VoltAgent/awesome-design-md preset
+├── scripts/
+│   ├── rtl-adapt.mjs                              # Universal LTR-to-RTL DESIGN.md converter (zero dependencies)
+│   └── rtl-lint.mjs                               # Automated RTL & Persian/Arabic typography linter for CI/QA
+├── core/                                          # Non-negotiable RTL, Typography, Anti-Cliché & Execution specs
 │   ├── RTL_ARCHITECTURE.md                        # Logical CSS, icon mirroring, .num-ltr, fa/ar locale rules
 │   ├── RTL_TYPOGRAPHY.md                          # Zero letter-spacing rule, line-height, tabular-nums, ZWNJ
-│   └── ANTI_CLICHE_RULES.md                       # Signature palettes, semantic color purity, anti-AI-slop
+│   ├── ANTI_CLICHE_RULES.md                       # Signature palettes, semantic color purity, anti-AI-slop
+│   ├── ADAPTIVE_MODES.md                          # Battle-tested 3-in-1 Adaptive UX (Guided / Pro / Executive)
+│   └── EXECUTION_PLAYBOOK.md                      # Anti-Amnesia sequential Stage-Gate protocol (Antigravity + Hermes)
 ├── fonts/                                         # License-safe Persian & Arabic font ecosystem
 │   ├── FONT_REGISTRY.md                           # Open-source CDN fonts + commercial config-only recipes
 │   └── FONT_PAIRINGS.md                           # Curated domain-specific font pairings (fa & ar)
-├── presets/                                       # Production-ready DESIGN.md blueprints (v1.0.0)
-│   ├── fintech-institutional/                     # Warm Stone + Deep Carbon + Cobalt Blue
+├── presets/                                       # YAML-frontmatter + Markdown DESIGN.md blueprints (v1.2.0)
+│   ├── fintech-institutional/                     # Linear x Mercury x Anthropic (3-in-1 Adaptive)
 │   ├── saas-minimal/                              # Precision Engineering Dashboard (Linear-grade RTL)
 │   ├── ecommerce-luxury/                          # High-craft Persian & Gulf Luxury Retail
 │   ├── editorial-magazine/                        # Long-form Reading, Journalism & Blogs
 │   └── ai-product/                                # Anti-cliché AI Chat & Agent Workspace
 ├── agents/                                        # Native drop-in adapters & skills for major AI agents
-│   ├── .hermes.md                                 # Hermes Agent highest-priority project context
+│   ├── .hermes.md
 │   ├── hermes/skills/rtl-design-architect/SKILL.md
 │   ├── antigravity/.agent/rules/rtl-design-system.md
 │   ├── antigravity/.agent/skills/rtl-design-architect/SKILL.md
-│   ├── CLAUDE.md                                  # Claude Code
-│   ├── GEMINI.md                                  # Gemini CLI
-│   ├── SKILL.md                                   # Portable design-system-architect skill
-│   ├── .cursorrules                               # Cursor IDE
-│   ├── .windsurfrules                             # Windsurf IDE
-│   └── copilot-instructions.md                    # GitHub Copilot
+│   ├── CLAUDE.md
+│   ├── GEMINI.md
+│   ├── SKILL.md
+│   ├── .cursorrules
+│   ├── .windsurfrules
+│   └── copilot-instructions.md
 └── templates/                                     # Copy-paste CSS & Tailwind v4 base tokens
     ├── globals.rtl.css
     └── tailwind.v4.theme.css
@@ -100,45 +131,29 @@ awesome-rtl-design-md/
 
 ---
 
-## Presets Catalog (v1.0.0) / کاتالوگ پریست‌ها
+## Presets Catalog (v1.2.0) / کاتالوگ پریست‌ها
 
-| Preset | Domain / حوزه | Visual Signature / هویت بصری | Default OSS Font (`fa` / `ar`) |
+| Preset | Domain / حوزه | Inspiration DNA | Default OSS Font (`fa` / `ar`) |
 | :--- | :--- | :--- | :--- |
-| [`fintech-institutional`](./presets/fintech-institutional/DESIGN.md) | Fintech, Banking & Quant | Warm Stone + Deep Carbon + Cobalt Blue | `Vazirmatn` / `IBM Plex Sans Arabic` |
-| [`saas-minimal`](./presets/saas-minimal/DESIGN.md) | B2B SaaS & DevTools | Crisp Slate + High-density Data Tables + Indigo | `Estedad` + `Vazirmatn` / `IBM Plex Sans Arabic` |
-| [`ecommerce-luxury`](./presets/ecommerce-luxury/DESIGN.md) | Luxury Retail & Fashion | Alabaster Ivory + Espresso Ink + Muted Gold | `Sahel` / `Readex Pro` |
-| [`editorial-magazine`](./presets/editorial-magazine/DESIGN.md) | Media, Blogs & Publishing | Warm Paper + Ink Black + Terracotta Accent | `Vazirmatn` / `Noto Sans Arabic` |
-| [`ai-product`](./presets/ai-product/DESIGN.md) | AI Chat & Agent Workspaces | Warm Graphite / Chalk + BiDi Code Blocks | `Estedad` + `Vazirmatn` / `Cairo` + `IBM Plex Sans Arabic` |
+| [`fintech-institutional`](./presets/fintech-institutional/DESIGN.md) | Fintech, Quant & Banking | Linear + Mercury + Anthropic (3-in-1 Adaptive) | `Vazirmatn` / `IBM Plex Sans Arabic` |
+| [`saas-minimal`](./presets/saas-minimal/DESIGN.md) | B2B SaaS & DevTools | Linear + Vercel + Raycast | `Estedad` + `Vazirmatn` / `IBM Plex Sans Arabic` |
+| [`ecommerce-luxury`](./presets/ecommerce-luxury/DESIGN.md) | Luxury Retail & Fashion | Apple Store + Editorial Fashion | `Sahel` / `Readex Pro` |
+| [`editorial-magazine`](./presets/editorial-magazine/DESIGN.md) | Media, Blogs & Publishing | Anthropic Editorial + Print Journalism | `Vazirmatn` / `Noto Sans Arabic` |
+| [`ai-product`](./presets/ai-product/DESIGN.md) | AI Chat & Agent Workspaces | Claude + Perplexity + OpenAI | `Estedad` + `Vazirmatn` / `Cairo` + `IBM Plex Sans Arabic` |
 
 ---
 
 ## Language Scope / گستره زبانی
 
-- **Phase 1 (Current Release — `v1.0.0`):** Full, deep **Persian (`fa`)** design engineering support (Jalali dates, Toman/Rial formatting, ZWNJ typography rules, Iranian open-source & commercial font configs) built on an **RTL-First architecture** with structural **Arabic (`ar`)** readiness (Arabic OSS font registry, `lang="ar"` typographic overrides, AED/SAR currency & numeral guidance).
-- **Phase 2+:** Expanded Gulf/MENA Arabic presets (`ar-AE`, `ar-SA`), native RTL component patterns (Jalali/Hijri datepickers, national ID/OTP forms, pricing tables), and community contributions.
+- **Current Release (`v1.2.0`):** Full, deep **Persian (`fa`)** design engineering support (Jalali dates, Toman/Rial formatting, ZWNJ typography rules, Iranian open-source & commercial font configs) + **Universal LTR-to-RTL Adapter** for all external `DESIGN.md` repos, built on an **RTL-First architecture** with structural **Arabic (`ar`)** readiness.
+- **Next Releases:** Expanded Gulf/MENA Arabic presets (`ar-AE`, `ar-SA`), `corporate-trust` preset, native Persian/Arabic component specs (Jalali/Hijri datepickers, Iranian National ID & OTP forms, 4+1 pricing tables), and `npx awesome-rtl-design-md init` CLI.
 
 ---
 
 ## Font Licensing Policy / سیاست لایسنس فونت‌ها
 
-To keep this repository 100% copyright-compliant:
-
 - **Open-Source Fonts (Default, CDN-ready):** `Vazirmatn`, `Estedad`, `Sahel`, `Shabnam`, `Samim`, `Lalezar` (Persian) and `IBM Plex Sans Arabic`, `Cairo`, `Tajawal`, `Readex Pro`, `Noto Sans Arabic` (Arabic).
-- **Commercial Fonts (Config-only — NO font binaries hosted):** `IRANSansX`, `Yekan Bakh`, `Peyda`, `Dana`, `Pelak`, `Kalameh`. We only provide clean `@font-face` templates and typographic scale mappings so licensed owners can plug in their purchased `.woff2` files in 10 seconds.
-
----
-
-## Roadmap / نقشه راه
-
-- [x] **Phase 1 (v1.0.0):** Repository architecture, bilingual README, `core/` RTL/Typography/Anti-Cliché specs, `fonts/` registry & pairings, adapters & skills for Hermes Agent, Antigravity, OpenCode, OpenBot, Claude Code, Gemini CLI, Universal `AGENTS.md`, Cursor, Windsurf & Copilot, CSS/Tailwind v4 templates, and 5 flagship `DESIGN.md` presets.
-- [ ] **Phase 2 (Community & Patterns):** `corporate-trust` preset, native Persian/Arabic component specs (Jalali calendar, Toman/Rial & AED/SAR pricing tables, Iranian National ID & mobile OTP forms), and GitHub Issue Templates for preset requests.
-- [ ] **Phase 3 (Live Showcase & CLI):** Interactive RTL live playground (switch presets, fonts, and `fa`/`ar` live) + `npx awesome-rtl-design-md init` CLI.
-
----
-
-## Contributing / مشارکت
-
-Contributions from Persian and Arabic design engineers, frontend developers, and typographers are warmly welcome. Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) before opening a pull request.
+- **Commercial Fonts (Config-only — NO font binaries hosted):** `IRANSansX`, `Yekan Bakh`, `Peyda`, `Dana`, `Pelak`, `Kalameh`. Only `@font-face` templates and typographic scale mappings are provided.
 
 ---
 

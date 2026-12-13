@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-mode="guided">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>awesome-rtl-design-md — Live RTL Design System Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #fafaf9;
+      --bg-surface: #ffffff;
+      --bg-recessed: #f5f5f4;
+      --border-hairline: rgba(28, 25, 23, 0.09);
+      --ink-primary: #111827;
+      --ink-secondary: #4b5563;
+      --ink-muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --positive: #059669;
+      --positive-soft: rgba(5, 150, 105, 0.12);
+      --negative: #e11d48;
+      --negative-soft: rgba(225, 29, 72, 0.12);
+      --caution: #d97706;
+      --caution-soft: rgba(217, 119, 6, 0.12);
+      --radius: 12px;
+      --card-pad: 24px;
+      --grid-gap: 20px;
+      --row-h: 48px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-mode="guided"] { --card-pad: 24px; --grid-gap: 20px; --row-h: 48px; }
+    [data-mode="pro"] { --card-pad: 14px; --grid-gap: 12px; --row-h: 38px; }
+    [data-mode="executive"] { --card-pad: 22px; --grid-gap: 18px; --row-h: 44px; }
+
+    * { box-sizing: border-box; letter-spacing: 0; }
+    html[lang="fa"] body { font-family: "Vazirmatn", system-ui, -apple-system, sans-serif; }
+    html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif; }
+
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.75;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .container { max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      border-block-end: 1px solid var(--border-hairline);
+      background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-block: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: "JetBrains Mono", monospace; font-size: 12px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .seg {
+      display: inline-flex; padding: 3px; border-radius: 10px;
+      border: 1px solid var(--border-hairline); background: var(--bg-recessed); gap: 2px;
+    }
+    .seg button, .pill-btn {
+      border: 0; background: transparent; color: var(--ink-secondary);
+      padding: 6px 11px; border-radius: 7px; font: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s var(--ease);
+    }
+    .seg button.active { background: var(--bg-surface); color: var(--accent); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .pill-btn { border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink-primary); }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero { padding-block: 36px 24px; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.35; font-weight: 800; }
+    .hero p { margin: 0; color: var(--ink-secondary); max-width: 68ch; font-size: 15px; }
+
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 24px; }
+    .preset-btn {
+      border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink-secondary);
+      padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .preset-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--grid-gap); padding-block-end: 48px; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius); padding: var(--card-pad);
+      transition: padding 0.2s var(--ease), border-radius 0.2s var(--ease);
+    }
+    .col-4 { grid-column: span 4; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+    @media (max-width: 860px) { .col-4, .col-8 { grid-column: span 12; } }
+
+    .kpi-label { font-size: 12px; color: var(--ink-muted); margin-block-end: 6px; }
+    .kpi-val { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; margin-block-end: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+    }
+    .badge.pos { background: var(--positive-soft); color: var(--positive); }
+    .badge.neg { background: var(--negative-soft); color: var(--negative); }
+    .badge.caut { background: var(--caution-soft); color: var(--caution); }
+
+    .num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
+    .code-inline {
+      direction: ltr; unicode-bidi: isolate; font-family: "JetBrains Mono", monospace;
+      font-size: 12px; background: var(--bg-recessed); padding: 2px 6px; border-radius: 6px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding-inline: 12px; height: var(--row-h); border-block-end: 1px solid var(--border-hairline);
+      text-align: start; font-variant-numeric: tabular-nums;
+    }
+    th { color: var(--ink-muted); font-weight: 600; background: var(--bg-recessed); }
+    .text-end { text-align: end; }
+    .cta {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff;
+      border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+    }
+    footer {
+      border-block-start: 1px solid var(--border-hairline); padding-block: 20px;
+      font-size: 12px; color: var(--ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">RTL</span>
+        <span class="num-ltr">awesome-rtl-design-md</span>
+      </div>
+      <div class="controls">
+        <div class="seg" role="tablist" aria-label="Experience Mode">
+          <button class="active" data-set-mode="guided">Guided</button>
+          <button data-set-mode="pro">Pro</button>
+          <button data-set-mode="executive">Executive</button>
+        </div>
+        <button class="pill-btn" id="toggle-theme">تغییر تم</button>
+        <button class="pill-btn" id="toggle-lang">العربية (ar)</button>
+        <a class="cta" href="https://github.com/ashksuny-debug/awesome-rtl-design-md" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="hero-title">آزمایشگاه زنده دیزاین‌سیستم‌های RTL برای ایجنت‌های هوش مصنوعی</h1>
+      <p id="hero-desc">پریست، تم روشن/تیره، حالت چگالی سه‌گانه (Guided / Pro / Executive) و زبان فارسی/عربی را زنده عوض کنید تا تفاوت تایپوگرافی استاندارد، کلاس‌های منطقی و ایزوله‌سازی اعداد (.num-ltr) را ببینید.</p>
+      <div class="preset-bar" id="preset-bar">
+        <button class="preset-btn active" data-preset="fintech">Fintech Institutional</button>
+        <button class="preset-btn" data-preset="saas">SaaS Minimal</button>
+        <button class="preset-btn" data-preset="luxury">Luxury E-Commerce</button>
+        <button class="preset-btn" data-preset="editorial">Editorial Magazine</button>
+        <button class="preset-btn" data-preset="ai">AI Product</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card col-4">
+        <div class="kpi-label" id="kpi1-label">ارزش کل پرتفوی</div>
+        <div class="kpi-val" id="kpi1-val">۱٬۴۸۰٬۵۰۰٬۰۰۰ تومان</div>
+        <span class="badge pos"><span class="num-ltr">+14.8%</span></span>
+      </div>
+      <div class="card col-4">
+        <div class="kpi-label" id="kpi2-label">انحراف از ارزش ذاتی</div>
+        <div class="kpi-val"><span class="num-ltr">-2.45%</span></div>
+        <span class="badge neg"><span class="num-ltr">-0.82%</span></span>
+      </div>
+      <div class="card col-4">
+        <div class="kpi-label" id="kpi3-label">وضعیت نقدشوندگی</div>
+        <div class="kpi-val" id="kpi3-val">پایدار</div>
+        <span class="badge caut" id="kpi3-badge">رژیم گذار</span>
+      </div>
+
+      <div class="card col-8">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-block-end:14px;">
+          <strong id="table-title">نمونه جدول داده استاندارد RTL (با tabular-nums و .num-ltr)</strong>
+          <span class="code-inline" id="active-preset-tag">presets/fintech-institutional/DESIGN.md</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th id="th-item">دارایی / سرویس</th>
+                <th class="text-end" id="th-val">مقدار</th>
+                <th class="text-end" id="th-delta">تغییر</th>
+                <th class="text-end" id="th-status">وضعیت</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td id="r1-name">فولاد مبارکه</td>
+                <td class="text-end" id="r1-val">۴٬۸۲۰</td>
+                <td class="text-end"><span class="badge pos"><span class="num-ltr">+2.34%</span></span></td>
+                <td class="text-end" id="r1-st">نقدشونده</td>
+              </tr>
+              <tr>
+                <td id="r2-name">پالایش اصفهان</td>
+                <td class="text-end" id="r2-val">۶٬۳۴۰</td>
+                <td class="text-end"><span class="badge neg"><span class="num-ltr">-0.94%</span></span></td>
+                <td class="text-end" id="r2-st">هشدار صف</td>
+              </tr>
+              <tr>
+                <td id="r3-name">بانک ملت</td>
+                <td class="text-end" id="r3-val">۲٬۹۱۰</td>
+                <td class="text-end"><span class="badge pos"><span class="num-ltr">+3.12%</span></span></td>
+                <td class="text-end" id="r3-st">نقدشونده</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card col-4">
+        <strong id="qa-title">چک‌لیست خودکار RTL و تایپوگرافی</strong>
+        <ul style="padding-inline-start:18px;margin-block:12px 0;color:var(--ink-secondary);font-size:13px;" id="qa-list">
+          <li>قانون مطلق <span class="code-inline">letter-spacing: 0</span></li>
+          <li>کلاس‌های منطقی <span class="code-inline">ms-* / ps-* / text-start</span></li>
+          <li>ایزوله‌سازی اعداد علامت‌دار با <span class="code-inline">.num-ltr</span></li>
+          <li>لینتر خودکار <span class="code-inline">node scripts/rtl-lint.mjs</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>awesome-rtl-design-md v1.2.0 — Built by Ashkan Khorshidi</span>
+    <span><a href="https://t.me/LoricRaci_Ai">@LoricRaci_Ai</a> · <a href="mailto:ashkloric@gmail.com">ashkloric@gmail.com</a></span>
+  </footer>
+
+  <script>
+    const PRESETS = {
+      fintech: {
+        path: "presets/fintech-institutional/DESIGN.md", radius: "12px",
+        light: { canvas: "#fafaf9", surface: "#ffffff", recessed: "#f5f5f4", ink: "#111827", sec: "#4b5563", accent: "#2563eb" },
+        dark:  { canvas: "#090a0d", surface: "#111317", recessed: "#181b21", ink: "#f3f4f6", sec: "#9ca3af", accent: "#3b82f6" }
+      },
+      saas: {
+        path: "presets/saas-minimal/DESIGN.md", radius: "10px",
+        light: { canvas: "#f8fafc", surface: "#ffffff", recessed: "#f1f5f9", ink: "#0f172a", sec: "#475569", accent: "#4338ca" },
+        dark:  { canvas: "#0b0e14", surface: "#12161f", recessed: "#1a202c", ink: "#f1f5f9", sec: "#94a3b8", accent: "#6366f1" }
+      },
+      luxury: {
+        path: "presets/ecommerce-luxury/DESIGN.md", radius: "4px",
+        light: { canvas: "#faf8f5", surface: "#ffffff", recessed: "#f1ece4", ink: "#1f1a17", sec: "#5c534c", accent: "#1f1a17" },
+        dark:  { canvas: "#171412", surface: "#211d1a", recessed: "#2b2622", ink: "#f5efe4", sec: "#b8aea4", accent: "#c49a57" }
+      },
+      editorial: {
+        path: "presets/editorial-magazine/DESIGN.md", radius: "4px",
+        light: { canvas: "#fbf9f5", surface: "#ffffff", recessed: "#f2ede4", ink: "#1a1918", sec: "#4e4a45", accent: "#b4432c" },
+        dark:  { canvas: "#161513", surface: "#1f1d1a", recessed: "#292622", ink: "#ece7df", sec: "#b0a89e", accent: "#e06d53" }
+      },
+      ai: {
+        path: "presets/ai-product/DESIGN.md", radius: "16px",
+        light: { canvas: "#f9f8f6", surface: "#ffffff", recessed: "#f0eee9", ink: "#18181b", sec: "#52525b", accent: "#0f766e" },
+        dark:  { canvas: "#141413", surface: "#1e1e1c", recessed: "#272724", ink: "#f4f4f2", sec: "#a1a19a", accent: "#14b8a6" }
+      }
+    };
+
+    const COPY = {
+      fa: {
+        title: "آزمایشگاه زنده دیزاین‌سیستم‌های RTL برای ایجنت‌های هوش مصنوعی",
+        desc: "پریست، تم روشن/تیره، حالت چگالی سه‌گانه (Guided / Pro / Executive) و زبان فارسی/عربی را زنده عوض کنید تا تفاوت تایپوگرافی استاندارد، کلاس‌های منطقی و ایزوله‌سازی اعداد (.num-ltr) را ببینید.",
+        kpi1l: "ارزش کل پرتفوی", kpi1v: "۱٬۴۸۰٬۵۰۰٬۰۰۰ تومان", kpi2l: "انحراف از ارزش ذاتی",
+        kpi3l: "وضعیت نقدشوندگی", kpi3v: "پایدار", kpi3b: "رژیم گذار",
+        tt: "نمونه جدول داده استاندارد RTL (با tabular-nums و .num-ltr)",
+        thItem: "دارایی / سرویس", thVal: "مقدار", thDelta: "تغییر", thStatus: "وضعیت",
+        r1Name: "فولاد مبارکه", r1Val: "۴٬۸۲۰", r1St: "نقدشونده",
+        r2Name: "پالایش اصفهان", r2Val: "۶٬۳۴۰", r2St: "هشدار صف",
+        r3Name: "بانک ملت", r3Val: "۲٬۹۱۰", r3St: "نقدشونده",
+        qaTitle: "چک‌لیست خودکار RTL و تایپوگرافی",
+        qaItems: [
+          'قانون مطلق <span class="code-inline">letter-spacing: 0</span>',
+          'کلاس‌های منطقی <span class="code-inline">ms-* / ps-* / text-start</span>',
+          'ایزوله‌سازی اعداد علامت‌دار با <span class="code-inline">.num-ltr</span>',
+          'لینتر خودکار <span class="code-inline">node scripts/rtl-lint.mjs</span>'
+        ],
+        langBtn: "العربية (ar)", themeBtn: "تغییر تم"
+      },
+      ar: {
+        title: "المختبر التفاعلي لأنظمة التصميم RTL لوكلاء الذكاء الاصطناعي",
+        desc: "جرّب تبديل القوالب والوضع الليلي ومستويات الكثافة (Guided / Pro / Executive) بين العربية والفارسية مباشرةً لاختبار الطباعة المتصلة وعزل الأرقام (.num-ltr).",
+        kpi1l: "إجمالي قيمة المحفظة", kpi1v: "485,200 AED", kpi2l: "الانحراف عن القيمة العادلة",
+        kpi3l: "حالة السيولة", kpi3v: "مستقرة", kpi3b: "نظام انتقالي",
+        tt: "نموذج جدول بيانات RTL قياسي (مع tabular-nums و .num-ltr)",
+        thItem: "الأصل / الخدمة", thVal: "القيمة", thDelta: "التغيير", thStatus: "الحالة",
+        r1Name: "إعمار العقارية", r1Val: "8.45", r1St: "سيولة عالية",
+        r2Name: "أرامكو السعودية", r2Val: "28.90", r2St: "ضغط عرض",
+        r3Name: "بنك أبوظبي الأول", r3Val: "13.20", r3St: "سيولة عالية",
+        qaTitle: "قائمة فحص RTL والطباعة التلقائية",
+        qaItems: [
+          'القاعدة الإلزامية <span class="code-inline">letter-spacing: 0</span>',
+          'الخصائص المنطقية <span class="code-inline">ms-* / ps-* / text-start</span>',
+          'عزل الأرقام والإشارات عبر <span class="code-inline">.num-ltr</span>',
+          'الفحص التلقائي <span class="code-inline">node scripts/rtl-lint.mjs</span>'
+        ],
+        langBtn: "فارسی (fa)", themeBtn: "تبديل السمة"
+      }
+    };
+
+    let state = { preset: "fintech", theme: "light", mode: "guided", lang: "fa" };
+
+    function render() {
+      const p = PRESETS[state.preset];
+      const pal = p[state.theme];
+      const r = document.documentElement.style;
+      r.setProperty("--bg-canvas", pal.canvas);
+      r.setProperty("--bg-surface", pal.surface);
+      r.setProperty("--bg-recessed", pal.recessed);
+      r.setProperty("--ink-primary", pal.ink);
+      r.setProperty("--ink-secondary", pal.sec);
+      r.setProperty("--accent", pal.accent);
+      r.setProperty("--radius", p.radius);
+      r.setProperty("--border-hairline", state.theme === "dark" ? "rgba(255,255,255,0.09)" : "rgba(28,25,23,0.09)");
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.setAttribute("data-mode", state.mode);
+      document.documentElement.setAttribute("lang", state.lang);
+      document.getElementById("active-preset-tag").textContent = p.path;
+
+      const c = COPY[state.lang];
+      document.getElementById("hero-title").textContent = c.title;
+      document.getElementById("hero-desc").textContent = c.desc;
+      document.getElementById("kpi1-label").textContent = c.kpi1l;
+      document.getElementById("kpi1-val").textContent = c.kpi1v;
+      document.getElementById("kpi2-label").textContent = c.kpi2l;
+      document.getElementById("kpi3-label").textContent = c.kpi3l;
+      document.getElementById("kpi3-val").textContent = c.kpi3v;
+      document.getElementById("kpi3-badge").textContent = c.kpi3b;
+      document.getElementById("table-title").textContent = c.tt;
+      document.getElementById("th-item").textContent = c.thItem;
+      document.getElementById("th-val").textContent = c.thVal;
+      document.getElementById("th-delta").textContent = c.thDelta;
+      document.getElementById("th-status").textContent = c.thStatus;
+      document.getElementById("r1-name").textContent = c.r1Name;
+      document.getElementById("r1-val").textContent = c.r1Val;
+      document.getElementById("r1-st").textContent = c.r1St;
+      document.getElementById("r2-name").textContent = c.r2Name;
+      document.getElementById("r2-val").textContent = c.r2Val;
+      document.getElementById("r2-st").textContent = c.r2St;
+      document.getElementById("r3-name").textContent = c.r3Name;
+      document.getElementById("r3-val").textContent = c.r3Val;
+      document.getElementById("r3-st").textContent = c.r3St;
+      document.getElementById("qa-title").textContent = c.qaTitle;
+      document.getElementById("qa-list").innerHTML = c.qaItems.map(item => `<li>${item}</li>`).join("");
+      document.getElementById("toggle-lang").textContent = c.langBtn;
+      document.getElementById("toggle-theme").textContent = c.themeBtn;
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.preset = btn.dataset.preset;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-set-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-set-mode]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.setMode;
+        if (state.mode === "pro") state.theme = "dark";
+        if (state.mode === "guided" || state.mode === "executive") state.theme = "light";
+        render();
+      });
+    });
+
+    document.getElementById("toggle-theme").addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      render();
+    });
+
+    document.getElementById("toggle-lang").addEventListener("click", () => {
+      state.lang = state.lang === "fa" ? "ar" : "fa";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

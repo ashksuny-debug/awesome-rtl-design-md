@@ -1,123 +1,131 @@
+---
+version: "1.0"
+name: fintech-institutional
+direction: rtl
+locales: ["fa-IR", "ar-AE", "ar-SA"]
+inspiration_dna: ["Linear (workbench precision)", "Mercury + Ramp (institutional trust)", "Anthropic (warm stone light mode)", "3-in-1 Adaptive Density Modes (Guided / Pro / Executive)"]
+description: >
+  Engineered Warmth x Institutional Precision for Persian and Arabic fintech, quantitative analytics,
+  neobanks, and B2B treasury platforms. Tactile warm-stone light canvas for landing/guided/executive
+  surfaces paired with deep-carbon dark mode for high-density pro workbenches, anchored by a single
+  Institutional Cobalt accent and strictly data-only financial semantics.
+colors:
+  primary: "#2563EB"
+  primary-dark: "#3B82F6"
+  primary-hover: "#1D4ED8"
+  canvas: "#FAFAF9"
+  surface-card: "#FFFFFF"
+  surface-recessed: "#F5F5F4"
+  hairline: "rgba(28, 25, 23, 0.08)"
+  ink: "#111827"
+  body: "#4B5563"
+  muted: "#6B7280"
+  dark-canvas: "#090A0D"
+  dark-surface: "#111317"
+  dark-recessed: "#181B21"
+  dark-ink: "#F3F4F6"
+  bullish: "#059669"
+  bearish: "#E11D48"
+  caution: "#D97706"
+typography:
+  display-lg:
+    fontFamily: "'Vazirmatn', 'Inter', system-ui, sans-serif"
+    fontSize: "32px"
+    fontWeight: 800
+    lineHeight: 1.35
+    letterSpacing: "0"
+  heading-md:
+    fontFamily: "'Vazirmatn', 'Inter', system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "0"
+  body-md:
+    fontFamily: "'Vazirmatn', 'Inter', system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.75
+    letterSpacing: "0"
+  data-cell:
+    fontFamily: "'Vazirmatn', 'JetBrains Mono', monospace"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: "0"
+    fontVariantNumeric: "tabular-nums"
+---
+
 # DESIGN.md — Institutional Fintech (`fintech-institutional`)
 
-> **Domain:** Wealth Management, Neobanks, Quant Analytics, Payment Gateways, B2B Treasury & Crypto/FX Exchanges (Persian `fa-IR` primary + Gulf `ar-AE` / `ar-SA` ready).
+> **Domain:** Wealth Management, Quantitative Decision-Support, Neobanks, Payment Gateways & B2B Treasury (`fa-IR` primary + Gulf `ar-AE` / `ar-SA` ready).
+> **Battle-tested Architecture:** Built on production Persian quant fintech patterns + the `VoltAgent/awesome-design-md` YAML spec.
 
 ---
 
-## 1. Identity & Brand DNA
+## 1. Visual Philosophy & Multi-Reference DNA
 
-- **We Are:**
-  1. **Institutional & Calm:** Surfaces feel like warm architectural stone and precision carbon ink—conveying solvency and fiduciary trust.
-  2. **Numerically Surgical:** Every figure, yield, delta, and ledger row is tabular-aligned, BiDi-isolated, and scannable in under 200ms.
-  3. **Restrained & High-Signal:** Hairline borders and deliberate hierarchy replace loud gradients and promotional banners.
-- **We Are Not:**
-  1. Not a neon-purple crypto casino with glowing blur blobs.
-  2. Not a cluttered retail brokerage packed with flashing tickers.
-  3. Not a flat, sterile pure-white form template with zero tactile depth.
+- **Core Workbench (`Linear` DNA):** High-density precision, `1px` hairline dividers, surface-luminance stepping (zero heavy drop shadows), keyboard-first navigation (`⌘K` / `/`).
+- **Trust, Landing & Executive Surfaces (`Mercury` + `Ramp` DNA):** Calm institutional authority, monochrome-first chrome, generous architectural spacing.
+- **Tactile Light Mode (`Anthropic` DNA):** Warm stone canvas (`{colors.canvas}`) instead of sterile clinical white.
+- **We Are Not:** Not a neon-purple crypto casino, not a flashing retail signal-seller, not a flat clinical form template.
 
 ---
 
-## 2. Color System & Semantic Tokens
+## 2. Color System & Semantic Purity
 
-### Light Mode (Default — Warm Stone & Cobalt)
-| Token | Hex | Role & Contrast |
-| :--- | :--- | :--- |
-| `--surface-canvas` | `#F6F5F1` | Primary warm stone canvas |
-| `--surface-elevated` | `#FFFFFF` | Cards, ledger panels, modal sheets |
-| `--surface-recessed` | `#ECEAE3` | Input wells, table header bands, active tabs |
-| `--border-hairline` | `rgba(19, 23, 28, 0.09)` | `1px` crisp structural dividers |
-| `--ink-primary` | `#13171C` | Deep carbon headings & primary figures (`15.8:1` on canvas) |
-| `--ink-secondary` | `#4A525D` | Body copy & table labels (`7.1:1`) |
-| `--ink-tertiary` | `#6E7782` | Timestamps, secondary metadata (`4.5:1`) |
-| `--accent-primary` | `#1D4ED8` | Institutional Cobalt (primary CTA, active state, focus ring) |
-| `--accent-hover` | `#1E40AF` | Cobalt hover state |
-| `--accent-tint` | `#EFF4FF` | Selected row / subtle active pill fill |
-
-### Dark Mode (`[data-mode="dark"]` — Deep Carbon Trading Desk)
-| Token | Hex | Role |
-| :--- | :--- | :--- |
-| `--surface-canvas` | `#0E1115` | Deep carbon canvas (never pure `#000000`) |
-| `--surface-elevated` | `#161B22` | Elevated panels & KPI cards |
-| `--surface-recessed` | `#1F2630` | Input wells & hover rows |
-| `--border-hairline` | `rgba(241, 245, 249, 0.09)` | Subtle panel borders |
-| `--ink-primary` | `#F3F4F6` | Primary text & figures |
-| `--ink-secondary` | `#9CA3AF` | Secondary labels |
-| `--accent-primary` | `#3B82F6` | Luminous institutional cobalt |
-
-### Pure Semantic Status Colors (Data & State ONLY)
-- **Positive / Profit / Settled:** `#0F766E` (Light) / `#2DD4BF` (Dark), tint `#F0FDFA`
-- **Negative / Loss / Failed:** `#BE123C` (Light) / `#FB7185` (Dark), tint `#FFF1F2`
-- **Pending / Warning:** `#B45309` (Light) / `#FBBF24` (Dark), tint `#FFFBEB`
+- **Monochrome Chrome, Chromatic Data:** Keep the UI shell strictly neutral (`{colors.canvas}` / `{colors.dark-canvas}`) with `{colors.primary}` exclusively for primary CTAs, active nav states, sliders, and focus rings.
+- **Data-Only Semantics:** `{colors.bullish}` (profit/inflow), `{colors.bearish}` (loss/outflow), and `{colors.caution}` (transition/queue-lock) are **forbidden** on decorative buttons or marketing banners.
 
 ---
 
-## 3. Typography & Font Stack
+## 3. Adaptive 3-in-1 Experience Modes (`data-mode`)
 
-- **Open-Source Default (`fa`):** `Vazirmatn` (`400, 500, 600, 700, 800`) + `JetBrains Mono` for tickers/IBANs.
+1. **`Guided` (`data-mode="guided"`, Warm Stone Light Default):** `p-6`, `gap-6`, `48px` table rows, plain-language Persian/Arabic takeaways, progressive disclosure for complex formulas.
+2. **`Pro` (`data-mode="pro"`, Deep Carbon Dark Default):** `p-3.5`, `gap-3`, `38px` table rows, sortable multi-column screener, sensitivity sliders, `/` search shortcut.
+3. **`Executive` (`data-mode="executive"`, Editorial Light Default):** Macro KPI strips, summary tables, one-click print/PDF brief ready.
+
+---
+
+## 4. Typography & Font Stack
+
+- **Open-Source Default (`fa`):** `Vazirmatn` (`400–800`) + `JetBrains Mono` for tickers/API keys.
 - **Commercial Upgrade (`fa`):** Heading `Peyda` (`700`) + Body `IRANSansX` (`400–600`) or `Yekan Bakh`.
-- **Arabic Adaptation (`ar`):** `IBM Plex Sans Arabic` (`400, 500, 600, 700`).
-- **Scale & Rhythm:**
-  - KPI Hero Number: `32px` (`2rem`), `font-weight: 700`, `line-height: 1.25`, `tabular-nums`, `.num-ltr`
-  - Page Title (H1): `24px` (`1.5rem`), `font-weight: 700`, `line-height: 1.4`, `letter-spacing: 0`
-  - Section Title (H2): `18px` (`1.125rem`), `font-weight: 600`, `line-height: 1.45`, `letter-spacing: 0`
-  - Body / Table Cell: `14px–15px`, `font-weight: 400`, `line-height: 1.7`
-  - Micro-label / Badge: `12px`, `font-weight: 500`, `line-height: 1.5`
+- **Arabic Adaptation (`ar`):** `IBM Plex Sans Arabic` (`400–700`).
+- **Mandatory:** `letter-spacing: 0` on all Persian/Arabic text, `tabular-nums` (`.tnum`) on every price/ratio/KPI.
 
 ---
 
-## 4. Spatial System, Radius & Elevation
+## 5. Core Component & Layout Rules
 
-- **Base Grid:** `4px` increments (`8, 12, 16, 20, 24, 32px`).
-- **Radius Personality (Sharp Institutional):** Cards `12px`, Inputs/Buttons `8px`, Badges `6px`.
-- **Elevation:** Prefer `1px solid var(--border-hairline)` + `0 1px 2px rgba(19,23,28,0.04)`. Reserve larger shadows strictly for floating dropdowns and modals.
-
----
-
-## 5. Core Component Specifications
-
-- **KPI Summary Card:** Top row has label (`text-start`) + subtle icon (`me-0`); middle displays primary balance (`tabular-nums`) with currency unit (`تومان` or `AED`) in `13px` muted ink; bottom row shows period delta pill wrapped in `.num-ltr` (`+۴.۲۵٪` or `+4.25%`).
-- **Ledger / Transaction Table:** Sticky header on `--surface-recessed`, `48px` row height, text columns `text-start`, numeric/amount columns `text-end tabular-nums`, status badge with `6px` dot.
-- **Primary Button:** `height: 40px`, `px-4`, `rounded-lg`, `--accent-primary` fill, crisp `2px` cobalt focus-visible ring.
-- **Navigation:** Fixed `248px` collapsible RTL sidebar on `inline-start` (`border-e`), active item uses `--accent-tint` background + `2px` `border-s-2` cobalt indicator.
+- **Interactive Product-First Hero:** Show a live interactive widget (e.g., sensitivity slider or KPI preview) above the fold—never stock illustrations.
+- **5-Tier Pricing Grid (`4+1` Rule):** Never cram 5 tiers into 5 narrow columns; use a 4-column primary grid + 1 full-width Enterprise/B2B API banner below.
+- **Detail Drawer:** Slide-over panel anchored to `inline-end` (`border-s`), closable via `Escape` key and backdrop click.
 
 ---
 
 ## 6. RTL, BiDi & Locale Rules
 
-- **Persian (`fa-IR`):** Use Jalali dates (`۱۴۰۵/۰۹/۲۲`) via `Intl.DateTimeFormat('fa-IR')`. Display consumer amounts in `تومان` (e.g., `۱۲۴٬۵۰۰٬۰۰۰ تومان`) and banking/regulatory settlements in `ریال`.
-- **Arabic (`ar-AE` / `ar-SA`):** Switch to `IBM Plex Sans Arabic`, Gregorian dates, Western digits (`0-9`), and `AED` / `SAR` currency formatting.
-- **Signed Numbers & IBANs:** Every `+` / `-` percentage, Sheba (`IR...`), card PAN, and timestamp MUST use `.num-ltr`.
-- **Charts:** Never CSS-flip line/candlestick charts in RTL.
+- **Persian (`fa-IR`):** Jalali dates (`Intl.DateTimeFormat('fa-IR')`), consumer pricing in `تومان` (`۱٬۲۹۰٬۰۰۰ تومان`), regulatory/exchange pricing in `ریال`.
+- **Arabic (`ar-AE` / `ar-SA`):** `IBM Plex Sans Arabic`, Gregorian dates, Western numerals (`0-9`), `AED` / `SAR`.
+- **BiDi Isolation:** Wrap every signed number (`+14.8%`, `-2.45%`), IBAN, and phone in `.num-ltr`. Never flip financial charts or sparklines.
 
 ---
 
-## 7. Do / Don't Guardrails for AI Agents
-
-- **DO:** Use `ms-*`, `me-*`, `ps-*`, `pe-*`, `text-start`, `text-end`, `border-s`, `border-e`.
-- **DO:** Show a real interactive portfolio/ledger preview above the fold instead of generic marketing cards.
-- **DON'T:** Apply `tracking-tight` on Persian/Arabic headings.
-- **DON'T:** Use green/red for decorative icons—reserve them strictly for profit/loss and settlement status.
-
----
-
-## 8. Ready-to-Paste CSS Token Block
+## 7. Ready-to-Paste CSS Token Block
 
 ```css
 :root {
-  --surface-canvas: #f6f5f1;
-  --surface-elevated: #ffffff;
-  --surface-recessed: #eceae3;
-  --border-hairline: rgba(19, 23, 28, 0.09);
-  --ink-primary: #13171c;
-  --ink-secondary: #4a525d;
-  --ink-tertiary: #6e7782;
-  --accent-primary: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-tint: #eff4ff;
-  --status-positive: #0f766e;
-  --status-negative: #be123c;
-  --status-warning: #b45309;
-  --radius-card: 12px;
-  --radius-control: 8px;
+  --brand-primary: #2563eb;
+  --brand-hover: #1d4ed8;
+  --bg-canvas: #fafaf9;
+  --bg-surface-1: #ffffff;
+  --bg-surface-2: #f5f5f4;
+  --border-subtle: rgba(28, 25, 23, 0.08);
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --bullish-fg: #059669;
+  --bearish-fg: #e11d48;
+  --caution-fg: #d97706;
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
 }
 ```
