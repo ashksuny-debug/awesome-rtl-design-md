@@ -89,3 +89,11 @@ When Persian/Arabic text contains inline English terms (e.g., `React`, `API`, `S
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 ```
+
+---
+
+## 6. Mobile & Cross-OS Visual QA Guardrails (Hard-Won Rules)
+
+1. **Zero Private-Use Unicode Glyphs:** Never use OS-specific characters such as `` (U+F8FF) or inconsistent color emojis for UI navigation icons — they render as missing-glyph tofu boxes (`▯`) on Android/Linux. Always use inline monochrome `<svg>` icons.
+2. **Isolate Inline Hex Codes & Technical Metadata:** Inline `#RRGGBB` values or parenthetical English metadata like `(578 lines)` inside Persian/Arabic prose will flip `#` or `)` in BiDi reordering unless wrapped in `<span class="num-ltr mono">...</span>`.
+3. **Single-Row Mobile Sticky Bars:** Keep mobile sticky headers `flex-wrap: nowrap` and hide verbose file paths below `820px` so sticky bars never consume 3 rows of mobile viewport height.

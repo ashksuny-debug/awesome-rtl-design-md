@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linear — سیستم برنامه‌ریزی و پیگیری محصول (RTL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    html[lang="ar"] { font-family: "IBM Plex Sans Arabic", "Vazirmatn", system-ui, sans-serif; }
+    h1, h2, h3, h4, p, a, button, li, span, summary { letter-spacing: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; border: none; }
+    .num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
+    .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+    @media (max-width: 767px) { .container { padding-inline: 16px; } }
+    
+    :root { --bg:#010102; --s1:#0f1011; --s2:#18191d; --ink:#f7f8f8; --sec:#d0d6e0; --mute:#8a8f98; --accent:#5e6ad2; --accent-hi:#828fff; --line:rgba(255,255,255,0.09); }
+    body { background:var(--bg); color:var(--ink); }
+    .nav { position:sticky; inset-block-start:0; z-index:40; background:rgba(1,1,2,0.88); backdrop-filter:blur(12px); border-block-end:1px solid var(--line); }
+    .nav-in { display:flex; align-items:center; justify-content:space-between; min-height:56px; gap:16px; }
+    .nav-links { display:flex; gap:24px; list-style:none; font-size:13px; color:var(--mute); }
+    .nav-links a:hover { color:var(--ink); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:8px; font-size:13px; font-weight:500; padding-block:8px; padding-inline:14px; transition:all .15s; }
+    .btn-p { background:var(--accent); color:#fff; border:1px solid rgba(255,255,255,0.12); }
+    .btn-p:hover { background:var(--accent-hi); }
+    .btn-g { background:var(--s1); color:var(--sec); border:1px solid var(--line); }
+    .btn-g:hover { color:var(--ink); border-color:rgba(255,255,255,0.2); }
+    .hero { padding-block:68px 48px; }
+    .hero h1 { font-size:clamp(34px,5.4vw,60px); line-height:1.22; font-weight:600; max-width:780px; margin-block-end:18px; }
+    .hero p { font-size:17px; line-height:1.7; color:var(--mute); max-width:560px; margin-block-end:28px; }
+    .app-frame { background:var(--s1); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-block-start:40px; }
+    .app-bar { display:flex; align-items:center; justify-content:space-between; padding:12px 18px; border-block-end:1px solid var(--line); background:var(--s2); font-size:13px; color:var(--mute); }
+    .issue-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 18px; border-block-end:1px solid var(--line); font-size:14px; cursor:pointer; transition:background .12s; }
+    .issue-row:last-child { border-block-end:none; }
+    .issue-row:hover { background:rgba(255,255,255,0.03); }
+    .badge { font-size:11px; padding-block:3px; padding-inline:9px; border-radius:9999px; border:1px solid var(--line); color:var(--sec); background:var(--s2); }
+    .badge-accent { border-color:rgba(94,106,210,0.5); color:#c5cbff; background:rgba(94,106,210,0.15); }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding-block:48px; }
+    .card { background:var(--s1); border:1px solid var(--line); border-radius:10px; padding:24px; }
+    .kbd { font-family:"Geist Mono",monospace; font-size:11px; padding-block:2px; padding-inline:6px; border-radius:4px; border:1px solid var(--line); background:var(--s2); color:var(--sec); direction:ltr; display:inline-block; }
+    @media (max-width:767px) { .nav-links, .hide-sm { display:none; } .grid-3 { grid-template-columns:1fr; } .btn { min-height:44px; } }
+    
+  </style>
+</head>
+<body>
+
+    <header class="nav">
+      <div class="container nav-in">
+        <div style="display:flex;align-items:center;gap:28px;">
+          <a href="#top" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.5 14.5l4 4M4.5 10.5l9 9M7 7l10 10"/></svg>
+            <span class="mono" style="font-size:14px;">Linear</span>
+          </a>
+          <ul class="nav-links">
+            <li><a href="#board" data-i18n="nav_feat">امکانات</a></li>
+            <li><a href="#pillars" data-i18n="nav_method">متدولوژی</a></li>
+            <li><a href="#pillars" data-i18n="nav_cust">مشتریان</a></li>
+            <li><a href="#pillars" data-i18n="nav_price">تعرفه</a></li>
+          </ul>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="langToggle" class="btn btn-g" style="padding-block:5px;padding-inline:11px;font-size:12px;">العربية</button>
+          <a href="#board" class="btn btn-g hide-sm" data-i18n="nav_login">ورود</a>
+          <a href="#board" class="btn btn-p" data-i18n="nav_signup">شروع رایگان</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" class="container">
+      <section class="hero">
+        <h1 data-i18n="h1">Linear ابزار هدفمند برای برنامه‌ریزی و ساخت محصولات نرم‌افزاری است.</h1>
+        <p data-i18n="p">سیستم مدیریت تسک، اسپرینت و نقشه راه برای تیم‌های مهندسی که سرعت، دقت و تمرکز برایشان اولویت دارد.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <a href="#board" class="btn btn-p" data-i18n="cta1">شروع ساخت</a>
+          <a href="#pillars" class="btn btn-g" data-i18n="cta2">معرفی Linear Agents</a>
+        </div>
+
+        <div class="app-frame" id="board">
+          <div class="app-bar">
+            <span data-i18n="board_title">اسپرینت فعال · چرخه ۲۴ (برای تغییر وضعیت کلیک کنید)</span>
+            <span class="kbd">⌘K</span>
+          </div>
+          <div class="issue-row" data-cycle-status>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="mono" style="font-size:12px;color:var(--mute);">LIN-402</span>
+              <span data-i18n="i1">بهینه‌سازی موتور کش صفحه‌های راست‌به‌چپ</span>
+            </div>
+            <span class="badge badge-accent" data-status-lbl>در حال انجام</span>
+          </div>
+          <div class="issue-row" data-cycle-status>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="mono" style="font-size:12px;color:var(--mute);">LIN-408</span>
+              <span data-i18n="i2">پشتیبانی کامل از میان‌برهای صفحه‌کلید در منوی دستورات</span>
+            </div>
+            <span class="badge" data-status-lbl>در صف بررسی</span>
+          </div>
+          <div class="issue-row" data-cycle-status>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="mono" style="font-size:12px;color:var(--mute);">LIN-415</span>
+              <span data-i18n="i3">همگام‌سازی خودکار وضعیت با Pull Request گیت‌هاب</span>
+            </div>
+            <span class="badge" data-status-lbl>تکمیل‌شده</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-3" id="pillars">
+        <article class="card">
+          <span class="mono" style="font-size:11px;color:var(--accent-hi);margin-block-end:10px;">01 / SPEED</span>
+          <h2 style="font-size:19px;margin-block-end:8px;" data-i18n="c1_t">واکنش زیر ۵۰ میلی‌ثانیه</h2>
+          <p style="font-size:14px;line-height:1.7;color:var(--mute);" data-i18n="c1_d">همگام‌سازی لحظه‌ای روی موتور محلی تا هیچ وقفه‌ای جریان کار تیم را قطع نکند.</p>
+        </article>
+        <article class="card">
+          <span class="mono" style="font-size:11px;color:var(--accent-hi);margin-block-end:10px;">02 / CYCLES</span>
+          <h2 style="font-size:19px;margin-block-end:8px;" data-i18n="c2_t">چرخه‌های منظم و شفاف</h2>
+          <p style="font-size:14px;line-height:1.7;color:var(--mute);" data-i18n="c2_d">ردیابی خودکار شتاب تیم و انتقال هوشمند تسک‌های ناتمام به اسپرینت بعدی.</p>
+        </article>
+        <article class="card">
+          <span class="mono" style="font-size:11px;color:var(--accent-hi);margin-block-end:10px;">03 / ROADMAPS</span>
+          <h2 style="font-size:19px;margin-block-end:8px;" data-i18n="c3_t">نقشه راه متصل به اجرا</h2>
+          <p style="font-size:14px;line-height:1.7;color:var(--mute);" data-i18n="c3_d">دید یکپارچه از اهداف فصلی تا آخرین کامیت بدون نیاز به گزارش‌گیری دستی.</p>
+        </article>
+      </section>
+    </main>
+    
+    <div class="container" style="padding-block:0 32px;">
+      <details style="border:1px solid rgba(255,255,255,0.09);border-radius:8px;background:#0f1011;">
+        <summary style="list-style:none;padding-block:12px;padding-inline:18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#8a8f98;">
+          <span data-i18n="spec_label">توکن‌های واقعی استخراج‌شده از brands/linear.app/DESIGN.md</span>
+          <span class="mono" style="font-size:11px;">TOKENS</span>
+        </summary>
+        <div style="padding-block:14px;padding-inline:18px;border-block-start:1px solid rgba(255,255,255,0.09);display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(255,255,255,0.09);font-size:12px;color:#8a8f98;"><span style="width:9px;height:9px;border-radius:9999px;background:#010102;border:1px solid rgba(255,255,255,0.09);display:inline-block;"></span><span class="num-ltr">canvas #010102</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(255,255,255,0.09);font-size:12px;color:#8a8f98;"><span style="width:9px;height:9px;border-radius:9999px;background:#0f1011;border:1px solid rgba(255,255,255,0.09);display:inline-block;"></span><span class="num-ltr">surface #0f1011</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(255,255,255,0.09);font-size:12px;color:#8a8f98;"><span style="width:9px;height:9px;border-radius:9999px;background:#18191d;border:1px solid rgba(255,255,255,0.09);display:inline-block;"></span><span class="num-ltr">elevated #18191d</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(255,255,255,0.09);font-size:12px;color:#8a8f98;"><span style="width:9px;height:9px;border-radius:9999px;background:#f7f8f8;border:1px solid rgba(255,255,255,0.09);display:inline-block;"></span><span class="num-ltr">ink #f7f8f8</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(255,255,255,0.09);font-size:12px;color:#8a8f98;"><span style="width:9px;height:9px;border-radius:9999px;background:#5e6ad2;border:1px solid rgba(255,255,255,0.09);display:inline-block;"></span><span class="num-ltr">accent #5e6ad2</span></span>
+        </div>
+      </details>
+    </div>
+  <script>
+    (function () {
+      var STRINGS = {"fa": {"toggle": "العربية", "nav_feat": "امکانات", "nav_method": "متدولوژی", "nav_cust": "مشتریان", "nav_price": "تعرفه", "nav_login": "ورود", "nav_signup": "شروع رایگان", "h1": "Linear ابزار هدفمند برای برنامه‌ریزی و ساخت محصولات نرم‌افزاری است.", "p": "سیستم مدیریت تسک، اسپرینت و نقشه راه برای تیم‌های مهندسی که سرعت، دقت و تمرکز برایشان اولویت دارد.", "cta1": "شروع ساخت", "cta2": "معرفی Linear Agents", "board_title": "اسپرینت فعال · چرخه ۲۴ (برای تغییر وضعیت کلیک کنید)", "i1": "بهینه‌سازی موتور کش صفحه‌های راست‌به‌چپ", "i2": "پشتیبانی کامل از میان‌برهای صفحه‌کلید در منوی دستورات", "i3": "همگام‌سازی خودکار وضعیت با Pull Request گیت‌هاب", "c1_t": "واکنش زیر ۵۰ میلی‌ثانیه", "c1_d": "همگام‌سازی لحظه‌ای روی موتور محلی تا هیچ وقفه‌ای جریان کار تیم را قطع نکند.", "c2_t": "چرخه‌های منظم و شفاف", "c2_d": "ردیابی خودکار شتاب تیم و انتقال هوشمند تسک‌های ناتمام به اسپرینت بعدی.", "c3_t": "نقشه راه متصل به اجرا", "c3_d": "دید یکپارچه از اهداف فصلی تا آخرین کامیت بدون نیاز به گزارش‌گیری دستی.", "spec_label": "توکن‌های واقعی استخراج‌شده از brands/linear.app/DESIGN.md"}, "ar": {"toggle": "فارسی", "nav_feat": "الميزات", "nav_method": "المنهجية", "nav_cust": "العملاء", "nav_price": "الأسعار", "nav_login": "دخول", "nav_signup": "ابدأ مجاناً", "h1": "Linear أداة مصممة بدقة لتخطيط وبناء المنتجات البرمجية.", "p": "نظام لإدارة المهام والدورات وخرائط الطريق لفرق الهندسة التي تضع السرعة والتركيز أولاً.", "cta1": "ابدأ البناء", "cta2": "تعرّف على Linear Agents", "board_title": "الدورة النشطة · دورة ٢٤ (انقر لتغيير الحالة)", "i1": "تحسين محرك التخزين المؤقت للواجهات العربية", "i2": "دعم كامل لاختصارات لوحة المفاتيح في قائمة الأوامر", "i3": "مزامنة تلقائية للحالة مع طلبات الدمج في GitHub", "c1_t": "استجابة بأقل من ٥٠ مللي ثانية", "c1_d": "مزامنة فورية على المحرك المحلي دون أي انقطاع في وتيرة العمل.", "c2_t": "دورات عمل منتظمة وشفافة", "c2_d": "تتبع تلقائي لسرعة الفريق ونقل ذكي للمهام غير المكتملة.", "c3_t": "خريطة طريق مرتبطة بالتنفيذ", "c3_d": "رؤية موحدة من الأهداف الفصلية حتى آخر تعديل برمجي.", "spec_label": "رموز التصميم المستخرجة من brands/linear.app/DESIGN.md"}};
+      var lang = "fa";
+      var btn = document.getElementById("langToggle");
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.documentElement.dir = "rtl";
+        var dict = STRINGS[next];
+        if (btn && dict.toggle) btn.textContent = dict.toggle;
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var k = nodes[i].getAttribute("data-i18n");
+          if (dict[k]) nodes[i].textContent = dict[k];
+        }
+      }
+      if (btn) btn.addEventListener("click", function () { applyLang(lang === "fa" ? "ar" : "fa"); });
+      
+      var rows = document.querySelectorAll("[data-cycle-status]");
+      var states = ["در حال انجام", "در صف بررسی", "تکمیل‌شده"];
+      for (var r = 0; r < rows.length; r++) {
+        rows[r].addEventListener("click", function () {
+          var lbl = this.querySelector("[data-status-lbl]");
+          if (!lbl) return;
+          var idx = states.indexOf(lbl.textContent);
+          lbl.textContent = states[(idx + 1) % states.length];
+        });
+      }
+    
+    })();
+  </script>
+</body>
+</html>

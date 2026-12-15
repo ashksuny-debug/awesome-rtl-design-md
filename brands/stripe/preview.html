@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stripe — زیرساخت مالی برای اینترنت (RTL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    html[lang="ar"] { font-family: "IBM Plex Sans Arabic", "Vazirmatn", system-ui, sans-serif; }
+    h1, h2, h3, h4, p, a, button, li, span, summary { letter-spacing: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; border: none; }
+    .num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
+    .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+    @media (max-width: 767px) { .container { padding-inline: 16px; } }
+    
+    :root { --bg:#ffffff; --surf:#f6f9fc; --ink:#0d253d; --sec:#273951; --mute:#61718a; --accent:#533afd; --accent-hi:#4434d4; --line:rgba(13,37,61,0.1); }
+    body { background:var(--bg); color:var(--ink); }
+    .mesh-band { background:linear-gradient(125deg, #fff1e6 0%, #ffd6e7 32%, #d9d6fe 68%, #c7d2fe 100%); border-block-end:1px solid var(--line); }
+    .nav { padding-block:16px; }
+    .nav-in { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .nav-links { display:flex; gap:24px; list-style:none; font-size:14px; font-weight:500; color:var(--ink); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:9999px; font-size:14px; font-weight:500; padding-block:9px; padding-inline:18px; transition:all .15s; }
+    .btn-indigo { background:var(--accent); color:#fff; }
+    .btn-indigo:hover { background:var(--accent-hi); }
+    .btn-navy { background:var(--ink); color:#fff; }
+    .btn-soft { background:rgba(255,255,255,0.75); color:var(--ink); border:1px solid var(--line); }
+    .hero-grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:center; padding-block:44px 64px; }
+    .hero h1 { font-size:clamp(34px,5vw,58px); line-height:1.2; font-weight:700; margin-block-end:18px; }
+    .hero p { font-size:17px; line-height:1.75; color:var(--sec); margin-block-end:26px; }
+    .checkout-card { background:#fff; border-radius:14px; border:1px solid var(--line); padding:24px; box-shadow:0 24px 48px -18px rgba(13,37,61,0.18); }
+    .pay-row { display:flex; justify-content:space-between; align-items:center; padding-block:10px; border-block-end:1px solid var(--line); font-size:14px; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding-block:52px; }
+    .m-card { background:var(--surf); border:1px solid var(--line); border-radius:10px; padding:22px; }
+    .m-val { font-size:28px; font-weight:700; color:var(--ink); margin-block-end:6px; }
+    @media (max-width:900px) { .hero-grid { grid-template-columns:1fr; } .metrics { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:767px) { .nav-links, .hide-sm { display:none; } .metrics { grid-template-columns:1fr; } .btn { min-height:44px; } }
+    
+  </style>
+</head>
+<body>
+
+    <div class="mesh-band" id="top">
+      <header class="nav">
+        <div class="container nav-in">
+          <div style="display:flex;align-items:center;gap:28px;">
+            <a href="#top" class="mono" style="font-size:20px;font-weight:700;color:var(--ink);">stripe</a>
+            <ul class="nav-links">
+              <li><a href="#metrics" data-i18n="nav_p">محصولات</a></li>
+              <li><a href="#metrics" data-i18n="nav_s">راهکارها</a></li>
+              <li><a href="#metrics" data-i18n="nav_d">توسعه‌دهندگان</a></li>
+              <li><a href="#metrics" data-i18n="nav_pr">تعرفه‌ها</a></li>
+            </ul>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" id="langToggle" class="btn btn-soft" style="padding-block:6px;padding-inline:12px;font-size:12px;">العربية</button>
+            <a href="#metrics" class="btn btn-navy" data-i18n="nav_cta">شروع کنید</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="container hero-grid hero">
+        <div>
+          <span class="mono" style="font-size:12px;color:var(--accent);font-weight:600;margin-block-end:12px;">FINANCIAL INFRASTRUCTURE</span>
+          <h1 data-i18n="h1">زیرساخت مالی برای رشد درآمد اینترنتی.</h1>
+          <p data-i18n="p">میلیون‌ها کسب‌وکار در سراسر جهان برای پذیرش پرداخت، مدیریت اشتراک و تسویه خودکار از APIهای Stripe استفاده می‌کنند.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#metrics" class="btn btn-indigo" data-i18n="cta1">شروع فوری</a>
+            <a href="#metrics" class="btn btn-soft" data-i18n="cta2">تماس با فروش</a>
+          </div>
+        </div>
+
+        <div class="checkout-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:16px;">
+            <span style="font-weight:600;" data-i18n="card_t">اشتراک سازمانی ابری</span>
+            <span class="mono" style="font-size:12px;color:var(--accent);">API LIVE</span>
+          </div>
+          <div class="pay-row"><span style="color:var(--mute);" data-i18n="r1">حجم تراکنش امروز</span><span class="num-ltr" style="font-weight:600;">$148,920.00</span></div>
+          <div class="pay-row"><span style="color:var(--mute);" data-i18n="r2">نرخ موفقیت پرداخت</span><span class="num-ltr" style="font-weight:600;color:#15803d;">+99.4%</span></div>
+          <div class="pay-row" style="border-block-end:none;margin-block-end:14px;"><span style="color:var(--mute);" data-i18n="r3">مبلغ قابل پرداخت</span><span class="num-ltr" style="font-size:18px;font-weight:700;">$299.00</span></div>
+          <button type="button" id="payBtn" class="btn btn-indigo" style="width:100%;" data-i18n="pay_btn">پرداخت آزمایشی فوری</button>
+        </div>
+      </section>
+    </div>
+
+    <main class="container">
+      <section class="metrics" id="metrics">
+        <div class="m-card"><div class="m-val"><span class="num-ltr">99.999%</span></div><div style="font-size:14px;color:var(--mute);" data-i18n="m1">پایداری تاریخی API</div></div>
+        <div class="m-card"><div class="m-val"><span class="num-ltr">135+</span></div><div style="font-size:14px;color:var(--mute);" data-i18n="m2">ارز و روش پرداخت پشتیبانی‌شده</div></div>
+        <div class="m-card"><div class="m-val"><span class="num-ltr">500M+</span></div><div style="font-size:14px;color:var(--mute);" data-i18n="m3">درخواست API در هر روز</div></div>
+        <div class="m-card"><div class="m-val"><span class="num-ltr">46</span></div><div style="font-size:14px;color:var(--mute);" data-i18n="m4">کشور با تسویه مستقیم بانکی</div></div>
+      </section>
+    </main>
+    
+    <div class="container" style="padding-block:0 32px;">
+      <details style="border:1px solid rgba(13,37,61,0.1);border-radius:8px;background:#f6f9fc;">
+        <summary style="list-style:none;padding-block:12px;padding-inline:18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#61718a;">
+          <span data-i18n="spec_label">توکن‌های واقعی استخراج‌شده از brands/stripe/DESIGN.md</span>
+          <span class="mono" style="font-size:11px;">TOKENS</span>
+        </summary>
+        <div style="padding-block:14px;padding-inline:18px;border-block-start:1px solid rgba(13,37,61,0.1);display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(13,37,61,0.1);font-size:12px;color:#61718a;"><span style="width:9px;height:9px;border-radius:9999px;background:#ffffff;border:1px solid rgba(13,37,61,0.1);display:inline-block;"></span><span class="num-ltr">canvas #ffffff</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(13,37,61,0.1);font-size:12px;color:#61718a;"><span style="width:9px;height:9px;border-radius:9999px;background:#f6f9fc;border:1px solid rgba(13,37,61,0.1);display:inline-block;"></span><span class="num-ltr">surface #f6f9fc</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(13,37,61,0.1);font-size:12px;color:#61718a;"><span style="width:9px;height:9px;border-radius:9999px;background:#0d253d;border:1px solid rgba(13,37,61,0.1);display:inline-block;"></span><span class="num-ltr">ink #0d253d</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(13,37,61,0.1);font-size:12px;color:#61718a;"><span style="width:9px;height:9px;border-radius:9999px;background:#533afd;border:1px solid rgba(13,37,61,0.1);display:inline-block;"></span><span class="num-ltr">accent #533afd</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(13,37,61,0.1);font-size:12px;color:#61718a;"><span style="width:9px;height:9px;border-radius:9999px;background:#61718a;border:1px solid rgba(13,37,61,0.1);display:inline-block;"></span><span class="num-ltr">muted #61718a</span></span>
+        </div>
+      </details>
+    </div>
+  <script>
+    (function () {
+      var STRINGS = {"fa": {"toggle": "العربية", "nav_p": "محصولات", "nav_s": "راهکارها", "nav_d": "توسعه‌دهندگان", "nav_pr": "تعرفه‌ها", "nav_cta": "شروع کنید", "h1": "زیرساخت مالی برای رشد درآمد اینترنتی.", "p": "میلیون‌ها کسب‌وکار در سراسر جهان برای پذیرش پرداخت، مدیریت اشتراک و تسویه خودکار از APIهای Stripe استفاده می‌کنند.", "cta1": "شروع فوری", "cta2": "تماس با فروش", "card_t": "اشتراک سازمانی ابری", "r1": "حجم تراکنش امروز", "r2": "نرخ موفقیت پرداخت", "r3": "مبلغ قابل پرداخت", "pay_btn": "پرداخت آزمایشی فوری", "m1": "پایداری تاریخی API", "m2": "ارز و روش پرداخت پشتیبانی‌شده", "m3": "درخواست API در هر روز", "m4": "کشور با تسویه مستقیم بانکی", "spec_label": "توکن‌های واقعی استخراج‌شده از brands/stripe/DESIGN.md"}, "ar": {"toggle": "فارسی", "nav_p": "المنتجات", "nav_s": "الحلول", "nav_d": "المطورون", "nav_pr": "الأسعار", "nav_cta": "ابدأ الآن", "h1": "البنية التحتية المالية لنمو إيرادات الإنترنت.", "p": "تعتمد ملايين الشركات حول العالم على واجهات Stripe لقبول المدفوعات وإدارة الاشتراكات والتسوية التلقائية.", "cta1": "ابدأ فوراً", "cta2": "تواصل مع المبيعات", "card_t": "اشتراك سحابي للمؤسسات", "r1": "حجم المعاملات اليوم", "r2": "معدل نجاح الدفع", "r3": "المبلغ المستحق", "pay_btn": "دفع تجريبي فوري", "m1": "استقرار تاريخي لواجهات API", "m2": "عملة وطريقة دفع مدعومة", "m3": "طلب API يومياً", "m4": "دولة بتسوية بنكية مباشرة", "spec_label": "رموز التصميم المستخرجة من brands/stripe/DESIGN.md"}};
+      var lang = "fa";
+      var btn = document.getElementById("langToggle");
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.documentElement.dir = "rtl";
+        var dict = STRINGS[next];
+        if (btn && dict.toggle) btn.textContent = dict.toggle;
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var k = nodes[i].getAttribute("data-i18n");
+          if (dict[k]) nodes[i].textContent = dict[k];
+        }
+      }
+      if (btn) btn.addEventListener("click", function () { applyLang(lang === "fa" ? "ar" : "fa"); });
+      
+      var pBtn = document.getElementById("payBtn");
+      if (pBtn) pBtn.addEventListener("click", function () {
+        pBtn.textContent = "✓ پرداخت تایید شد (200 OK)";
+        pBtn.style.background = "#15803d";
+      });
+    
+    })();
+  </script>
+</body>
+</html>

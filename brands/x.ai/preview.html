@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>x.ai — هوش مصنوعی پیشرو (نسخه وفادار RTL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       x.ai — Faithful RTL Design System Tokens
+       Source: VoltAgent/awesome-design-md (x.ai/DESIGN.md, MIT) + Live x.ai
+       Rules:
+         - Dark canvas only (#0a0a0a), zero shadows, 1px hairline borders (#212327)
+         - Weight 400 across the entire display & body hierarchy (never bold)
+         - letter-spacing: 0 on all Persian/Arabic text (cursive script integrity)
+         - 9999px pill shape on every interactive button; 8px radius on cards
+         - Logical CSS properties throughout (RTL-first)
+       ========================================================================== */
+    :root {
+      --canvas: #0a0a0a;
+      --canvas-soft: #1a1c20;
+      --canvas-card: #191919;
+      --canvas-mid: #363a3f;
+      --hairline: #212327;
+      --pill-border: rgba(255, 255, 255, 0.25);
+      --pill-border-hover: rgba(255, 255, 255, 0.55);
+
+      --ink: #ffffff;
+      --on-primary: #0a0a0a;
+      --body: #dadbdf;
+      --body-mid: #7d8187;
+
+      /* Rare illustrative accents (strictly inside product SVG illustrations) */
+      --accent-sunset: #ff7a17;
+      --accent-sunset-soft: #ffc285;
+      --accent-dusk: #7c3aed;
+      --accent-twilight: #c4b5fd;
+      --accent-breeze: #a0c3ec;
+      --accent-midnight: #0d1726;
+
+      --radius-none: 0px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+
+      --space-xxs: 2px;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 12px;
+      --space-lg: 16px;
+      --space-xl: 24px;
+      --space-2xl: 32px;
+      --space-3xl: 48px;
+      --space-4xl: 64px;
+
+      --font-rtl: "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --container: 1200px;
+    }
+
+    html[lang="ar"] {
+      --font-rtl: "IBM Plex Sans Arabic", "Vazirmatn", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-rtl);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, p, a, button, li, span, summary {
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: 400;
+      cursor: pointer;
+      background: transparent;
+      color: inherit;
+      border: none;
+    }
+
+    .num-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .mono-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 20px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--body-mid);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .mono-eyebrow--bright {
+      color: var(--ink);
+    }
+
+    .mono-sm {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--body-mid);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--space-xl);
+    }
+
+    /* ==========================================================================
+       Buttons — Universal 9999px Pill System (Zero Shadows)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      line-height: 20px;
+      padding-block: var(--space-sm);
+      padding-inline: var(--space-lg);
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--on-primary);
+      border: 1px solid var(--ink);
+    }
+
+    .btn-primary:hover {
+      background-color: #fafaf7;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--pill-border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pill-border-hover);
+      background-color: var(--canvas-soft);
+    }
+
+    .btn-outline-sm {
+      font-size: 13px;
+      line-height: 18px;
+      padding-block: 6px;
+      padding-inline: 14px;
+    }
+
+    /* ==========================================================================
+       Sticky Navigation Bar (nav-bar)
+       ========================================================================== */
+    .nav-bar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 50;
+      background-color: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(10px);
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      min-height: 60px;
+    }
+
+    .nav-start {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2xl);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.6px;
+      color: var(--ink);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xl);
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--body);
+      padding-block: 6px;
+      padding-inline: 2px;
+      transition: color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .nav-end {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .lang-pill {
+      font-size: 12px;
+      line-height: 16px;
+      padding-block: 6px;
+      padding-inline: 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      color: var(--body);
+      background-color: transparent;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+
+    .lang-pill:hover {
+      border-color: var(--pill-border);
+      color: var(--ink);
+      background-color: var(--canvas-soft);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--pill-border);
+      color: var(--ink);
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-block-start: 1px solid var(--hairline);
+      background-color: var(--canvas);
+      padding-block: var(--space-lg);
+      padding-inline: var(--space-xl);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-block-end: var(--space-lg);
+    }
+
+    .mobile-drawer-link {
+      display: block;
+      font-size: 16px;
+      color: var(--body);
+      padding-block: 6px;
+    }
+
+    .mobile-drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-block-start: var(--space-md);
+      border-block-start: 1px solid var(--hairline);
+    }
+
+    /* ==========================================================================
+       Section Bands & Hairline Dividers
+       ========================================================================== */
+    .band {
+      padding-block: var(--space-4xl);
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .band-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-xl);
+      margin-block-end: var(--space-3xl);
+      flex-wrap: wrap;
+    }
+
+    .band-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 740px;
+    }
+
+    /* ==========================================================================
+       1. Hero Band (Scale faster — Frontier AI models for everything you build)
+       ========================================================================== */
+    .hero-band {
+      padding-block-start: 72px;
+      padding-block-end: 72px;
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .hero-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xl);
+      max-width: 960px;
+    }
+
+    .hero-headline {
+      font-size: clamp(40px, 7.2vw, 88px);
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.7;
+      color: var(--body);
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-block-start: var(--space-xs);
+    }
+
+    .hero-announcement {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-block-start: var(--space-lg);
+      padding-block: 10px;
+      padding-inline: 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background-color: var(--canvas-card);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--body);
+      transition: border-color 150ms ease;
+    }
+
+    .hero-announcement:hover {
+      border-color: var(--pill-border);
+    }
+
+    .badge-new {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--on-primary);
+      background-color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding-block: 3px;
+      padding-inline: 9px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .announcement-title {
+      color: var(--ink);
+    }
+
+    .announcement-sep {
+      color: var(--body-mid);
+    }
+
+    /* ==========================================================================
+       2. Products Band (Grok, everywhere — 2x2 Feature Cards)
+       ========================================================================== */
+    .display-md {
+      font-size: clamp(30px, 4.2vw, 48px);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .display-sm {
+      font-size: clamp(22px, 2.6vw, 30px);
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card {
+      background-color: var(--canvas-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xl);
+      transition: border-color 150ms ease;
+    }
+
+    .card:hover {
+      border-color: var(--canvas-mid);
+    }
+
+    .card-illustration {
+      width: 100%;
+      height: 156px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      background-color: var(--canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-block-end: var(--space-sm);
+    }
+
+    .card-title {
+      font-size: 22px;
+      line-height: 1.4;
+      color: var(--ink);
+      margin-block-end: var(--space-sm);
+    }
+
+    .card-body {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--body);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* ==========================================================================
+       3. Latest News Band (Shipping the frontier)
+       ========================================================================== */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .news-card {
+      background-color: var(--canvas-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-2xl);
+      min-height: 220px;
+      transition: border-color 150ms ease;
+    }
+
+    .news-card:hover {
+      border-color: var(--canvas-mid);
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-block-end: var(--space-lg);
+    }
+
+    .news-title {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .news-read {
+      font-size: 13px;
+      color: var(--body);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .news-card:hover .news-read {
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       4. Powered by Colossus Band + Metric Strip
+       ========================================================================== */
+    .colossus-feature {
+      background-color: var(--canvas-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: var(--space-2xl);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: var(--space-2xl);
+      align-items: center;
+      margin-block-end: var(--space-lg);
+    }
+
+    .colossus-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+
+    .colossus-visual {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--canvas);
+      height: 196px;
+      overflow: hidden;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .metric-card {
+      background-color: var(--canvas-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.1;
+      color: var(--ink);
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: start;
+    }
+
+    .metric-label {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--body-mid);
+    }
+
+    /* ==========================================================================
+       5. Choose How to Get Started (Self-serve vs Enterprise Checklists)
+       ========================================================================== */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-block-start: var(--space-lg);
+      border-block-start: 1px solid var(--hairline);
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--body);
+    }
+
+    .checklist svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-block-start: 4px;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       6. Footer Band
+       ========================================================================== */
+    .site-footer {
+      padding-block-start: var(--space-3xl);
+      padding-block-end: var(--space-2xl);
+    }
+
+    .footer-tagline {
+      font-size: clamp(20px, 2.5vw, 28px);
+      line-height: 1.45;
+      color: var(--ink);
+      max-width: 600px;
+      margin-block-end: var(--space-3xl);
+    }
+
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xl);
+      padding-block-end: var(--space-3xl);
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--body-mid);
+      margin-block-end: var(--space-md);
+      display: block;
+    }
+
+    .footer-col-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col-list a {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--body);
+      transition: color 150ms ease;
+    }
+
+    .footer-col-list a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-block-start: var(--space-xl);
+      font-size: 13px;
+      color: var(--body-mid);
+    }
+
+    .footer-legal {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+    }
+
+    .footer-legal a:hover {
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       Collapsible Verified Token Drawer (Subtle, Non-Intrusive)
+       ========================================================================== */
+    .spec-drawer {
+      margin-block-start: var(--space-2xl);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--canvas-card);
+    }
+
+    .spec-drawer summary {
+      list-style: none;
+      padding-block: 14px;
+      padding-inline: var(--space-xl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 13px;
+      color: var(--body);
+    }
+
+    .spec-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .spec-drawer-body {
+      padding-block: 0 var(--space-xl);
+      padding-inline: var(--space-xl);
+      border-block-start: 1px solid var(--hairline);
+      padding-block-start: var(--space-lg);
+    }
+
+    .token-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .token-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-block: 6px;
+      padding-inline: 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background-color: var(--canvas);
+      font-size: 12px;
+      color: var(--body);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       Responsive (< 768px Mobile Strategy per x.ai/DESIGN.md)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .news-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .colossus-feature {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .container {
+        padding-inline: var(--space-lg);
+      }
+
+      .nav-links,
+      .nav-desktop-only {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .btn {
+        min-height: 44px;
+        padding-inline: 18px;
+      }
+
+      .btn-compact-nav {
+        min-height: 36px;
+        padding-block: 6px;
+        padding-inline: 14px;
+        font-size: 13px;
+      }
+
+      .hero-band {
+        padding-block: 44px;
+      }
+
+      .band {
+        padding-block: var(--space-3xl);
+      }
+
+      .grid-2,
+      .news-grid,
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .colossus-feature {
+        padding: var(--space-xl);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="nav-bar">
+    <div class="container nav-inner">
+      <div class="nav-start">
+        <a href="#top" class="brand-mark" aria-label="x.ai">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4.5 19.5L11.2 10.6L5.2 4.5H8.4L12.9 9.2L16.5 4.5H19.5L14.2 11.4L20 19.5H16.8L12.6 13.5L7.6 19.5H4.5Z" fill="currentColor"/>
+          </svg>
+          <span class="brand-wordmark">x.ai</span>
+        </a>
+        <nav aria-label="منوی اصلی">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="#products" data-i18n="nav_products">محصولات</a></li>
+            <li><a class="nav-link" href="#enterprise" data-i18n="nav_enterprise">سازمانی</a></li>
+            <li><a class="nav-link" href="#enterprise" data-i18n="nav_government">دولتی</a></li>
+            <li><a class="nav-link" href="#colossus" data-i18n="nav_developers">توسعه‌دهندگان</a></li>
+            <li><a class="nav-link" href="#news" data-i18n="nav_company">شرکت</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="nav-end">
+        <button type="button" class="lang-pill" id="langToggle" aria-label="تغییر زبان فارسی و عربی">العربية</button>
+        <a href="#get-started" class="nav-link nav-desktop-only" data-i18n="nav_contact">تماس با فروش</a>
+        <a href="#get-started" class="btn btn-primary btn-compact-nav" data-i18n="nav_try">آزمایش Grok</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="باز کردن منو">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-drawer-list">
+        <li><a class="mobile-drawer-link" href="#products" data-i18n="nav_products">محصولات</a></li>
+        <li><a class="mobile-drawer-link" href="#enterprise" data-i18n="nav_enterprise">سازمانی</a></li>
+        <li><a class="mobile-drawer-link" href="#enterprise" data-i18n="nav_government">دولتی</a></li>
+        <li><a class="mobile-drawer-link" href="#colossus" data-i18n="nav_developers">توسعه‌دهندگان</a></li>
+        <li><a class="mobile-drawer-link" href="#news" data-i18n="nav_company">شرکت</a></li>
+      </ul>
+      <div class="mobile-drawer-actions">
+        <a href="#get-started" class="btn btn-primary" data-i18n="nav_try">آزمایش Grok</a>
+        <a href="#get-started" class="btn btn-outline" data-i18n="nav_contact">تماس با فروش</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero Band -->
+    <section class="hero-band">
+      <div class="container">
+        <div class="hero-stack">
+          <span class="mono-eyebrow mono-eyebrow--bright">SCALE FASTER</span>
+          <h1 class="hero-headline" data-i18n="hero_title">مدل‌های پیشرو هوش مصنوعی برای هر آنچه می‌سازید.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">با Grok بپرسید، بسازید، خلق کنید و کارهای واقعی را به سرانجام برسانید. آموزش‌دیده روی بزرگ‌ترین ابرخوشه پردازشی جهان.</p>
+          <div class="hero-actions">
+            <a href="#get-started" class="btn btn-primary" data-i18n="hero_cta_primary">ورود به Grok</a>
+            <a href="#enterprise" class="btn btn-outline" data-i18n="hero_cta_secondary">Grok برای کسب‌وکارها</a>
+          </div>
+
+          <a href="#news" class="hero-announcement">
+            <span class="badge-new">NEW</span>
+            <span class="announcement-title" data-i18n="hero_ann_title">آشنایی با Grok 4.7</span>
+            <span class="announcement-sep" aria-hidden="true">·</span>
+            <span data-i18n="hero_ann_sub">مدل جدید ما</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Products Band (Grok, everywhere) -->
+    <section class="band" id="products">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-group">
+            <span class="mono-eyebrow">GROK, EVERYWHERE</span>
+            <h2 class="display-md" data-i18n="prod_heading">ابرهوش مصنوعی. برای هر نوع کاری.</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Card 1: GROK Chat -->
+          <article class="card">
+            <div>
+              <div class="card-illustration" aria-hidden="true">
+                <svg viewBox="0 0 420 156" fill="none">
+                  <line x1="0" y1="78" x2="420" y2="78" stroke="#212327" stroke-width="1"/>
+                  <line x1="210" y1="0" x2="210" y2="156" stroke="#212327" stroke-width="1"/>
+                  <circle cx="210" cy="78" r="46" stroke="#363a3f" stroke-width="1"/>
+                  <circle cx="210" cy="78" r="24" stroke="#ff7a17" stroke-width="1.2"/>
+                  <circle cx="210" cy="78" r="5" fill="#ffc285"/>
+                  <path d="M164 78h92" stroke="#ff7a17" stroke-opacity="0.45" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div class="card-meta-row">
+                <span class="mono-sm">GROK · CHAT</span>
+              </div>
+              <h3 class="card-title" data-i18n="p1_title">گفتگو و استدلال پیشرو</h3>
+              <p class="card-body" data-i18n="p1_desc">استدلال عمیق همراه با دانش لحظه‌ای و جستجوی زنده وب، برای پاسخ‌های دقیق و نگارش نهایی.</p>
+            </div>
+            <div class="card-footer">
+              <a href="#get-started" class="btn btn-outline btn-outline-sm" data-i18n="learn_more">اطلاعات بیشتر</a>
+            </div>
+          </article>
+
+          <!-- Card 2: GROK BOT Agents -->
+          <article class="card">
+            <div>
+              <div class="card-illustration" aria-hidden="true">
+                <svg viewBox="0 0 420 156" fill="none">
+                  <rect x="115" y="34" width="190" height="88" rx="8" stroke="#363a3f" stroke-width="1"/>
+                  <line x1="115" y1="56" x2="305" y2="56" stroke="#212327" stroke-width="1"/>
+                  <circle cx="131" cy="45" r="3" fill="#7c3aed"/>
+                  <circle cx="143" cy="45" r="3" fill="#c4b5fd"/>
+                  <rect x="133" y="72" width="76" height="8" rx="4" fill="#212327"/>
+                  <rect x="133" y="88" width="142" height="8" rx="4" fill="#7c3aed" fill-opacity="0.45"/>
+                  <rect x="133" y="104" width="104" height="6" rx="3" fill="#212327"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div class="card-meta-row">
+                <span class="mono-sm">GROK BOT · AGENTS</span>
+              </div>
+              <h3 class="card-title" data-i18n="p2_title">عامل‌های هوشمند مستقل</h3>
+              <p class="card-body" data-i18n="p2_desc">همکار جدیدی با رایانه اختصاصی خودش: به او نقش و ابزار بدهید و اجرای کارها را کامل بسپارید.</p>
+            </div>
+            <div class="card-footer">
+              <a href="#get-started" class="btn btn-outline btn-outline-sm" data-i18n="learn_more">اطلاعات بیشتر</a>
+            </div>
+          </article>
+
+          <!-- Card 3: GROK BUILD Code -->
+          <article class="card">
+            <div>
+              <div class="card-illustration" aria-hidden="true">
+                <svg viewBox="0 0 420 156" fill="none">
+                  <path d="M168 54L142 78L168 102" stroke="#a0c3ec" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M252 54L278 78L252 102" stroke="#a0c3ec" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="224" y1="46" x2="196" y2="110" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.4" stroke-linecap="round"/>
+                  <rect x="92" y="24" width="236" height="108" rx="8" stroke="#212327" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div class="card-meta-row">
+                <span class="mono-sm">GROK BUILD · CODE</span>
+              </div>
+              <h3 class="card-title" data-i18n="p3_title">تیم مهندسی نرم‌افزار</h3>
+              <p class="card-body" data-i18n="p3_desc">تیمی از مهندسان هوش مصنوعی که مستقیماً از ترمینال یا ویرایشگر کد شما برنامه‌ریزی، ویرایش و منتشر می‌کنند.</p>
+            </div>
+            <div class="card-footer">
+              <a href="#get-started" class="btn btn-outline btn-outline-sm" data-i18n="learn_more">اطلاعات بیشتر</a>
+            </div>
+          </article>
+
+          <!-- Card 4: GROK VOICE Speech -->
+          <article class="card">
+            <div>
+              <div class="card-illustration" aria-hidden="true">
+                <svg viewBox="0 0 420 156" fill="none">
+                  <line x1="126" y1="68" x2="126" y2="88" stroke="#363a3f" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="146" y1="54" x2="146" y2="102" stroke="#7d8187" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="166" y1="40" x2="166" y2="116" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="186" y1="52" x2="186" y2="104" stroke="#ff7a17" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="206" y1="30" x2="206" y2="126" stroke="#ffc285" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="226" y1="46" x2="226" y2="110" stroke="#ff7a17" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="246" y1="38" x2="246" y2="118" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="266" y1="56" x2="266" y2="100" stroke="#7d8187" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="286" y1="68" x2="286" y2="88" stroke="#363a3f" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div class="card-meta-row">
+                <span class="mono-sm">GROK VOICE · SPEECH</span>
+              </div>
+              <h3 class="card-title" data-i18n="p4_title">گفتگوی صوتی زیر یک ثانیه</h3>
+              <p class="card-body" data-i18n="p4_desc">عامل‌هایی که به جای شما با صدای طبیعی انسانی و تاخیر زیر یک ثانیه تماس می‌گیرند و پاسخ می‌دهند.</p>
+            </div>
+            <div class="card-footer">
+              <a href="#get-started" class="btn btn-outline btn-outline-sm" data-i18n="learn_more">اطلاعات بیشتر</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Latest News Band -->
+    <section class="band" id="news">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-group">
+            <span class="mono-eyebrow">LATEST NEWS</span>
+            <h2 class="display-md" data-i18n="news_heading">پیشروی در مرز فناوری.</h2>
+          </div>
+          <a href="#news" class="btn btn-outline" data-i18n="news_all">همه مطالب</a>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <div>
+              <div class="news-meta">
+                <span class="mono-sm">PRODUCT</span>
+                <span class="mono-sm">SEP 21, 2026</span>
+              </div>
+              <h3 class="news-title" data-i18n="n1_title">معرفی Grok 4.7</h3>
+            </div>
+            <a href="#news" class="news-read" data-i18n="read_post">مطالعه مقاله</a>
+          </article>
+
+          <article class="news-card">
+            <div>
+              <div class="news-meta">
+                <span class="mono-sm">COMPANY</span>
+                <span class="mono-sm">OCT 22, 2026</span>
+              </div>
+              <h3 class="news-title" data-i18n="n2_title">معرفی شبکه شرکای تجاری ابرهوش</h3>
+            </div>
+            <a href="#news" class="news-read" data-i18n="read_post">مطالعه مقاله</a>
+          </article>
+
+          <article class="news-card">
+            <div>
+              <div class="news-meta">
+                <span class="mono-sm">COMPANY</span>
+                <span class="mono-sm">SEP 1, 2026</span>
+              </div>
+              <h3 class="news-title" data-i18n="n3_title">امنیت زیستی در مرز مدل‌های پیشرو</h3>
+            </div>
+            <a href="#news" class="news-read" data-i18n="read_post">مطالعه مقاله</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Powered by Colossus Band -->
+    <section class="band" id="colossus">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-group">
+            <span class="mono-eyebrow">POWERED BY COLOSSUS</span>
+            <h2 class="display-md" data-i18n="col_heading">ابرهوش در مقیاسی بی‌سابقه.</h2>
+          </div>
+          <a href="#colossus" class="btn btn-outline" data-i18n="col_cta">آشنایی با Colossus</a>
+        </div>
+
+        <div class="colossus-feature">
+          <div class="colossus-copy">
+            <span class="mono-eyebrow mono-eyebrow--bright">GROK 4.7</span>
+            <p class="display-sm" data-i18n="col_desc">آموزش‌دیده روی بزرگ‌ترین ابرخوشه جهان و ساخته‌شده برای عامل‌های طولانی‌مدتی که کارهای بلندپروازانه انجام می‌دهند.</p>
+            <a href="#get-started" class="btn btn-outline" data-i18n="nav_try">آزمایش Grok</a>
+          </div>
+          <div class="colossus-visual" aria-hidden="true">
+            <svg viewBox="0 0 420 196" fill="none">
+              <g stroke="#212327" stroke-width="1">
+                <line x1="0" y1="39" x2="420" y2="39"/>
+                <line x1="0" y1="78" x2="420" y2="78"/>
+                <line x1="0" y1="117" x2="420" y2="117"/>
+                <line x1="0" y1="156" x2="420" y2="156"/>
+                <line x1="70" y1="0" x2="70" y2="196"/>
+                <line x1="140" y1="0" x2="140" y2="196"/>
+                <line x1="210" y1="0" x2="210" y2="196"/>
+                <line x1="280" y1="0" x2="280" y2="196"/>
+                <line x1="350" y1="0" x2="350" y2="196"/>
+              </g>
+              <rect x="70" y="39" width="70" height="39" fill="#0d1726"/>
+              <rect x="140" y="78" width="70" height="39" fill="#ff7a17" fill-opacity="0.22"/>
+              <rect x="210" y="78" width="70" height="39" fill="#7c3aed" fill-opacity="0.25"/>
+              <rect x="280" y="117" width="70" height="39" fill="#a0c3ec" fill-opacity="0.16"/>
+              <circle cx="210" cy="98" r="4" fill="#ffffff"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-value">400M+</span>
+            <span class="metric-label" data-i18n="m1_label">پرس‌وجوی روزانه</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">200K</span>
+            <span class="metric-label" data-i18n="m2_label">پردازنده گرافیکی در Colossus</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">122</span>
+            <span class="metric-label" data-i18n="m3_label">روز برای ساخت کل خوشه</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Enterprise & Government Band -->
+    <section class="band" id="enterprise">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-group">
+            <span class="mono-eyebrow">ENTERPRISE &amp; GOVERNMENT</span>
+            <h2 class="display-md" data-i18n="ent_heading">Grok برای سازمان شما.</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <div class="card-meta-row">
+                <span class="mono-sm">ENTERPRISE</span>
+              </div>
+              <h3 class="card-title" data-i18n="ent_card_title">سازمانی</h3>
+              <p class="card-body" data-i18n="ent_card_desc">تمام محصولات Grok زیر یک قرارداد واحد، با امنیت، کنترل‌های دسترسی و پشتیبانی در تراز شرکت‌های بزرگ.</p>
+            </div>
+            <div class="card-footer">
+              <a href="#get-started" class="btn btn-outline btn-outline-sm" data-i18n="ent_card_cta">بررسی نسخه سازمانی</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta-row">
+                <span class="mono-sm">GOVERNMENT</span>
+              </div>
+              <h3 class="card-title" data-i18n="gov_card_title">بخش دولتی</h3>
+              <p class="card-body" data-i18n="gov_card_desc">هوش مصنوعی برای ماموریت‌های ملی، از ستاد تا صف اجرا، با کنترل‌های امنیتی مورد نیاز هر ماموریت.</p>
+            </div>
+            <div class="card-footer">
+              <a href="#get-started" class="btn btn-outline btn-outline-sm" data-i18n="gov_card_cta">بررسی نسخه دولتی</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Choose How to Get Started Band -->
+    <section class="band" id="get-started">
+      <div class="container">
+        <div class="band-header">
+          <div class="band-title-group">
+            <span class="mono-eyebrow">GET STARTED</span>
+            <h2 class="display-md" data-i18n="start_heading">روش شروع کار را انتخاب کنید.</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <div class="card-meta-row">
+                <span class="mono-sm">SELF-SERVE API</span>
+              </div>
+              <h3 class="card-title" data-i18n="s1_title">مستقل بسازید. اکنون با Grok 4.7.</h3>
+              <p class="card-body" data-i18n="s1_sub">محصول مبتنی بر هوش مصنوعی خود را سریع راه‌اندازی کنید:</p>
+            </div>
+            <ul class="checklist">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="s1_i1">دسترسی به تمامی مدل‌های Grok</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="s1_i2">قیمت‌گذاری شفاف بر اساس میزان مصرف</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="s1_i3">افزایش خودکار سقف نرخ درخواست‌ها</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="s1_i4">مستندات و راهنماهای جامع توسعه‌دهندگان</span>
+              </li>
+            </ul>
+            <div class="card-footer">
+              <a href="#top" class="btn btn-primary" data-i18n="s1_cta">شروع ساخت</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-meta-row">
+                <span class="mono-sm">ENTERPRISE SUPPORT</span>
+              </div>
+              <h3 class="card-title" data-i18n="s2_title">پشتیبانی اختصاصی برای سازمان شما.</h3>
+              <p class="card-body" data-i18n="s2_sub">برای شرکت‌هایی که فراتر از سرویس سلف‌سرویس نیاز دارند:</p>
+            </div>
+            <ul class="checklist">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="s2_i1">پشتیبانی اختصاصی در استقرار و راه‌اندازی</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="s2_i2">سقف نرخ درخواست‌های سفارشی</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="s2_i3">صدور فاکتور ماهانه سازمانی</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="s2_i4">ورود یکپارچه <span class="num-ltr">SSO</span> و ثبت گزارش ممیزی</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="s2_i5">گزینه‌های محل نگهداری داده‌ها</span>
+              </li>
+            </ul>
+            <div class="card-footer">
+              <a href="#top" class="btn btn-outline" data-i18n="nav_contact">تماس با فروش</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-tagline" data-i18n="footer_tagline">ما ابرهوش مصنوعی می‌سازیم تا جهان هستی را درک کنیم.</p>
+
+      <div class="footer-columns">
+        <div>
+          <span class="footer-col-title">GROK</span>
+          <ul class="footer-col-list">
+            <li><a href="#products" data-i18n="f_chat">گفتگو</a></li>
+            <li><a href="#products" data-i18n="f_voice">صوت</a></li>
+            <li><a href="#products" data-i18n="f_build">کدنویسی</a></li>
+            <li><a href="#products" data-i18n="f_bot">عامل‌ها</a></li>
+            <li><a href="#get-started" data-i18n="f_pricing">قیمت‌گذاری</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="footer-col-title">ENTERPRISE</span>
+          <ul class="footer-col-list">
+            <li><a href="#enterprise" data-i18n="nav_enterprise">سازمانی</a></li>
+            <li><a href="#enterprise" data-i18n="nav_government">دولتی</a></li>
+            <li><a href="#enterprise" data-i18n="f_startups">استارتاپ‌ها</a></li>
+            <li><a href="#get-started" data-i18n="nav_contact">تماس با فروش</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="footer-col-title">DEVELOPERS</span>
+          <ul class="footer-col-list">
+            <li><a href="#get-started"><span class="num-ltr">API</span></a></li>
+            <li><a href="#get-started" data-i18n="f_docs">مستندات</a></li>
+            <li><a href="#news" data-i18n="f_changelog">تغییرات نسخه</a></li>
+            <li><a href="#colossus" data-i18n="f_status">وضعیت سرویس</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="footer-col-title">COMPANY</span>
+          <ul class="footer-col-list">
+            <li><a href="#top" data-i18n="f_about">درباره ما</a></li>
+            <li><a href="#colossus"><span class="num-ltr">Colossus</span></a></li>
+            <li><a href="#news" data-i18n="f_careers">فرصت‌های شغلی</a></li>
+            <li><a href="#news" data-i18n="f_news">اخبار</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="footer-col-title">TRUST</span>
+          <ul class="footer-col-list">
+            <li><a href="#news" data-i18n="f_safety">ایمنی</a></li>
+            <li><a href="#enterprise" data-i18n="f_security">امنیت</a></li>
+            <li><a href="#enterprise" data-i18n="f_privacy">حریم خصوصی</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="num-ltr">© 2026 x.ai · awesome-rtl-design-md (RTL Faithful Preview)</span>
+        <div class="footer-legal">
+          <a href="#top" data-i18n="f_terms">شرایط استفاده</a>
+          <a href="#top" data-i18n="f_privacy">حریم خصوصی</a>
+          <a href="#top" class="num-ltr">@grok</a>
+          <a href="#top" class="num-ltr">Discord</a>
+        </div>
+      </div>
+
+      <!-- Subtle Collapsible Design System Token Inspector -->
+      <details class="spec-drawer">
+        <summary>
+          <span data-i18n="spec_title">مشخصات توکن‌های واقعی استخراج‌شده از x.ai/DESIGN.md (۴۶۶ خط)</span>
+          <span class="mono-sm">INSPECT TOKENS</span>
+        </summary>
+        <div class="spec-drawer-body">
+          <div class="token-chips">
+            <span class="token-chip"><span class="swatch" style="background:#0a0a0a"></span><span class="num-ltr">canvas #0a0a0a</span></span>
+            <span class="token-chip"><span class="swatch" style="background:#191919"></span><span class="num-ltr">canvas-card #191919</span></span>
+            <span class="token-chip"><span class="swatch" style="background:#212327"></span><span class="num-ltr">hairline #212327</span></span>
+            <span class="token-chip"><span class="swatch" style="background:#ffffff"></span><span class="num-ltr">ink #ffffff</span></span>
+            <span class="token-chip"><span class="swatch" style="background:#dadbdf"></span><span class="num-ltr">body #dadbdf</span></span>
+            <span class="token-chip"><span class="swatch" style="background:#7d8187"></span><span class="num-ltr">body-mid #7d8187</span></span>
+            <span class="token-chip"><span class="num-ltr">weight: 400 only</span></span>
+            <span class="token-chip"><span class="num-ltr">letter-spacing: 0 (RTL)</span></span>
+            <span class="token-chip"><span class="num-ltr">buttons: 9999px pill</span></span>
+            <span class="token-chip"><span class="num-ltr">cards: 8px · 0 shadow</span></span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STRINGS = {
+        fa: {
+          toggle: "العربية",
+          nav_products: "محصولات",
+          nav_enterprise: "سازمانی",
+          nav_government: "دولتی",
+          nav_developers: "توسعه‌دهندگان",
+          nav_company: "شرکت",
+          nav_contact: "تماس با فروش",
+          nav_try: "آزمایش Grok",
+          hero_title: "مدل‌های پیشرو هوش مصنوعی برای هر آنچه می‌سازید.",
+          hero_lead: "با Grok بپرسید، بسازید، خلق کنید و کارهای واقعی را به سرانجام برسانید. آموزش‌دیده روی بزرگ‌ترین ابرخوشه پردازشی جهان.",
+          hero_cta_primary: "ورود به Grok",
+          hero_cta_secondary: "Grok برای کسب‌وکارها",
+          hero_ann_title: "آشنایی با Grok 4.7",
+          hero_ann_sub: "مدل جدید ما",
+          prod_heading: "ابرهوش مصنوعی. برای هر نوع کاری.",
+          p1_title: "گفتگو و استدلال پیشرو",
+          p1_desc: "استدلال عمیق همراه با دانش لحظه‌ای و جستجوی زنده وب، برای پاسخ‌های دقیق و نگارش نهایی.",
+          p2_title: "عامل‌های هوشمند مستقل",
+          p2_desc: "همکار جدیدی با رایانه اختصاصی خودش: به او نقش و ابزار بدهید و اجرای کارها را کامل بسپارید.",
+          p3_title: "تیم مهندسی نرم‌افزار",
+          p3_desc: "تیمی از مهندسان هوش مصنوعی که مستقیماً از ترمینال یا ویرایشگر کد شما برنامه‌ریزی، ویرایش و منتشر می‌کنند.",
+          p4_title: "گفتگوی صوتی زیر یک ثانیه",
+          p4_desc: "عامل‌هایی که به جای شما با صدای طبیعی انسانی و تاخیر زیر یک ثانیه تماس می‌گیرند و پاسخ می‌دهند.",
+          learn_more: "اطلاعات بیشتر",
+          news_heading: "پیشروی در مرز فناوری.",
+          news_all: "همه مطالب",
+          n1_title: "معرفی Grok 4.7",
+          n2_title: "معرفی شبکه شرکای تجاری ابرهوش",
+          n3_title: "امنیت زیستی در مرز مدل‌های پیشرو",
+          read_post: "مطالعه مقاله",
+          col_heading: "ابرهوش در مقیاسی بی‌سابقه.",
+          col_cta: "آشنایی با Colossus",
+          col_desc: "آموزش‌دیده روی بزرگ‌ترین ابرخوشه جهان و ساخته‌شده برای عامل‌های طولانی‌مدتی که کارهای بلندپروازانه انجام می‌دهند.",
+          m1_label: "پرس‌وجوی روزانه",
+          m2_label: "پردازنده گرافیکی در Colossus",
+          m3_label: "روز برای ساخت کل خوشه",
+          ent_heading: "Grok برای سازمان شما.",
+          ent_card_title: "سازمانی",
+          ent_card_desc: "تمام محصولات Grok زیر یک قرارداد واحد، با امنیت، کنترل‌های دسترسی و پشتیبانی در تراز شرکت‌های بزرگ.",
+          ent_card_cta: "بررسی نسخه سازمانی",
+          gov_card_title: "بخش دولتی",
+          gov_card_desc: "هوش مصنوعی برای ماموریت‌های ملی، از ستاد تا صف اجرا، با کنترل‌های امنیتی مورد نیاز هر ماموریت.",
+          gov_card_cta: "بررسی نسخه دولتی",
+          start_heading: "روش شروع کار را انتخاب کنید.",
+          s1_title: "مستقل بسازید. اکنون با Grok 4.7.",
+          s1_sub: "محصول مبتنی بر هوش مصنوعی خود را سریع راه‌اندازی کنید:",
+          s1_i1: "دسترسی به تمامی مدل‌های Grok",
+          s1_i2: "قیمت‌گذاری شفاف بر اساس میزان مصرف",
+          s1_i3: "افزایش خودکار سقف نرخ درخواست‌ها",
+          s1_i4: "مستندات و راهنماهای جامع توسعه‌دهندگان",
+          s1_cta: "شروع ساخت",
+          s2_title: "پشتیبانی اختصاصی برای سازمان شما.",
+          s2_sub: "برای شرکت‌هایی که فراتر از سرویس سلف‌سرویس نیاز دارند:",
+          s2_i1: "پشتیبانی اختصاصی در استقرار و راه‌اندازی",
+          s2_i2: "سقف نرخ درخواست‌های سفارشی",
+          s2_i3: "صدور فاکتور ماهانه سازمانی",
+          s2_i4: "ورود یکپارچه SSO و ثبت گزارش ممیزی",
+          s2_i5: "گزینه‌های محل نگهداری داده‌ها",
+          footer_tagline: "ما ابرهوش مصنوعی می‌سازیم تا جهان هستی را درک کنیم.",
+          f_chat: "گفتگو",
+          f_voice: "صوت",
+          f_build: "کدنویسی",
+          f_bot: "عامل‌ها",
+          f_pricing: "قیمت‌گذاری",
+          f_startups: "استارتاپ‌ها",
+          f_docs: "مستندات",
+          f_changelog: "تغییرات نسخه",
+          f_status: "وضعیت سرویس",
+          f_about: "درباره ما",
+          f_careers: "فرصت‌های شغلی",
+          f_news: "اخبار",
+          f_safety: "ایمنی",
+          f_security: "امنیت",
+          f_privacy: "حریم خصوصی",
+          f_terms: "شرایط استفاده",
+          spec_title: "مشخصات توکن‌های واقعی استخراج‌شده از x.ai/DESIGN.md (۴۶۶ خط)"
+        },
+        ar: {
+          toggle: "فارسی",
+          nav_products: "المنتجات",
+          nav_enterprise: "المؤسسات",
+          nav_government: "الحكومات",
+          nav_developers: "المطورون",
+          nav_company: "الشركة",
+          nav_contact: "تواصل مع المبيعات",
+          nav_try: "جرّب Grok",
+          hero_title: "نماذج ذكاء اصطناعي رائدة لكل ما تبنيه.",
+          hero_lead: "اسأل، وابنِ، وأبدع، وأنجز أعمالاً حقيقية مع Grok. مُدرَّب على أكبر عنقود حوسبة فائقة في العالم.",
+          hero_cta_primary: "افتح Grok",
+          hero_cta_secondary: "Grok للأعمال",
+          hero_ann_title: "تعرّف على Grok 4.7",
+          hero_ann_sub: "نموذجنا الجديد",
+          prod_heading: "ذكاء فائق. لكل نوع من العمل.",
+          p1_title: "محادثة واستدلال متقدم",
+          p1_desc: "استدلال عميق مدعوم بمعرفة فورية وبحث مباشر على الويب، للحصول على إجابات دقيقة وكتابة متكاملة.",
+          p2_title: "وكلاء ذكاء اصطناعي مستقلون",
+          p2_desc: "زميل عمل جديد يمتلك حاسوبه الخاص: امنحه دوراً وأدوات، وفوّض إليه إنجاز المهام.",
+          p3_title: "فريق هندسة البرمجيات",
+          p3_desc: "فريق من مهندسي الذكاء الاصطناعي يخططون ويحررون ويشحنون الشيفرة مباشرة من الطرفية أو المحرر.",
+          p4_title: "محادثة صوتية بأقل من ثانية",
+          p4_desc: "وكلاء يجرون المكالمات ويردّون عليها بصوت بشري طبيعي وبزمن استجابة أقل من ثانية نيابةً عنك.",
+          learn_more: "اعرف المزيد",
+          news_heading: "نطلق أحدث الابتكارات.",
+          news_all: "جميع المقالات",
+          n1_title: "إطلاق Grok 4.7",
+          n2_title: "إطلاق شبكة شركاء الذكاء الفائق",
+          n3_title: "الأمن الحيوي في طليعة النماذج المتقدمة",
+          read_post: "اقرأ المقال",
+          col_heading: "ذكاء فائق بنطاق غير مسبوق.",
+          col_cta: "اكتشف Colossus",
+          col_desc: "مُدرَّب على أكبر عنقود حوسبة فائقة، ومصمَّم للوكلاء طويلِي المدى الذين ينجزون أعمالاً طموحة.",
+          m1_label: "استعلام يومياً",
+          m2_label: "وحدة معالجة رسومية في Colossus",
+          m3_label: "يوماً لبناء العنقود بالكامل",
+          ent_heading: "Grok لمؤسستك.",
+          ent_card_title: "للمؤسسات",
+          ent_card_desc: "جميع منتجات Grok ضمن عقد واحد، مع الأمان والضوابط والدعم الذي تحتاجه الشركات الكبرى.",
+          ent_card_cta: "استكشف حلول المؤسسات",
+          gov_card_title: "للقطاع الحكومي",
+          gov_card_desc: "ذكاء اصطناعي للمهام الوطنية، من الإدارات المركزية إلى الخطوط الأمامية، بالضوابط الأمنية المطلوبة.",
+          gov_card_cta: "استكشف الحلول الحكومية",
+          start_heading: "اختر طريقة البدء.",
+          s1_title: "ابنِ بنفسك. الآن مع Grok 4.7.",
+          s1_sub: "أطلق منتجك المدعوم بالذكاء الاصطناعي مع:",
+          s1_i1: "الوصول إلى جميع نماذج Grok",
+          s1_i2: "تسعير مرن حسب الاستخدام",
+          s1_i3: "رفع تلقائي لحدود معدل الطلبات",
+          s1_i4: "توثيق وأدلة شاملة للمطورين",
+          s1_cta: "ابدأ البناء",
+          s2_title: "احصل على دعم إضافي لمؤسستك.",
+          s2_sub: "للشركات التي تحتاج إلى أكثر من الخدمة الذاتية:",
+          s2_i1: "دعم مخصص للتهيئة والإطلاق",
+          s2_i2: "حدود مخصصة لمعدل الطلبات",
+          s2_i3: "فوترة شهرية عبر الفواتير المؤسسية",
+          s2_i4: "تسجيل دخول موحد SSO وسجلات تدقيق",
+          s2_i5: "خيارات موقع تخزين البيانات",
+          footer_tagline: "نبني ذكاءً فائقاً لفهم الكون.",
+          f_chat: "المحادثة",
+          f_voice: "الصوت",
+          f_build: "البرمجة",
+          f_bot: "الوكلاء",
+          f_pricing: "التسعير",
+          f_startups: "الشركات الناشئة",
+          f_docs: "التوثيق",
+          f_changelog: "سجل التغييرات",
+          f_status: "حالة الخدمة",
+          f_about: "عن الشركة",
+          f_careers: "الوظائف",
+          f_news: "الأخبار",
+          f_safety: "السلامة",
+          f_security: "الأمان",
+          f_privacy: "الخصوصية",
+          f_terms: "الشروط والأحكام",
+          spec_title: "رموز التصميم الحقيقية المستخرجة من x.ai/DESIGN.md (٤٦٦ سطراً)"
+        }
+      };
+
+      var currentLang = "fa";
+      var langBtn = document.getElementById("langToggle");
+      var menuBtn = document.getElementById("menuToggle");
+      var drawer = document.getElementById("mobileDrawer");
+
+      function applyLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = "rtl";
+        var dict = STRINGS[lang];
+        if (langBtn) {
+          langBtn.textContent = dict.toggle;
+        }
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute("data-i18n");
+          if (dict[key]) {
+            nodes[i].textContent = dict[key];
+          }
+        }
+      }
+
+      if (langBtn) {
+        langBtn.addEventListener("click", function () {
+          applyLang(currentLang === "fa" ? "ar" : "fa");
+        });
+      }
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener("click", function () {
+          var isOpen = drawer.classList.toggle("is-open");
+          menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+        var drawerLinks = drawer.querySelectorAll("a");
+        for (var j = 0; j < drawerLinks.length; j++) {
+          drawerLinks[j].addEventListener("click", function () {
+            drawer.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

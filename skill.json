@@ -1,0 +1,42 @@
+{
+  "name": "rtl-design-architect",
+  "displayName": "Awesome RTL Design MD (Persian & Arabic)",
+  "description": "RTL-first Persian (fa-IR) and Arabic (ar) design intelligence: 16 iconic brand DESIGN.md systems with bespoke live previews, 89 UI styles, 194 semantic palettes, 194 domain reasoning rules, 25 chart rules, zero-dependency token query CLI, and strict RTL/BiDi verification linter.",
+  "version": "2.0.0",
+  "author": "Ashkan Khorshidi",
+  "license": "MIT",
+  "homepage": "https://ashksuny-debug.github.io/awesome-rtl-design-md/",
+  "repository": "https://github.com/ashksuny-debug/awesome-rtl-design-md",
+  "keywords": [
+    "rtl",
+    "persian",
+    "arabic",
+    "design-md",
+    "design-system",
+    "typography",
+    "vazirmatn",
+    "ibm-plex-sans-arabic",
+    "bidi",
+    "ai-skill"
+  ],
+  "platforms": [
+    "antigravity",
+    "hermes",
+    "claude",
+    "cursor",
+    "codex",
+    "gemini",
+    "windsurf",
+    "copilot",
+    "opencode",
+    "aider",
+    "zed"
+  ],
+  "skillPath": ".agents/skills/rtl-design-architect/SKILL.md",
+  "scripts": {
+    "query": "node scripts/query-brands.mjs",
+    "adapt": "node scripts/rtl-adapt.mjs",
+    "lint": "node scripts/rtl-lint.mjs",
+    "sync": "node scripts/sync-brands.mjs"
+  }
+}

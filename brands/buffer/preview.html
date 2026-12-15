@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buffer — مدیریت و رشد شبکه‌های اجتماعی (نسخه وفادار RTL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #FEFDFB;
+      --neutral-50: #F1F1EA;
+      --outline: #E4E3DD;
+      --primary: #B0EC9C;
+      --primary-hover: #9BE383;
+      --ink: #213130;
+      --ink-muted: #4A4A45;
+      --slate: #222929;
+      --pastel-yellow: #FEF3C7;
+      --pastel-lilac: #EDE9FE;
+      --pastel-sky: #E0F2FE;
+      --pastel-peach: #FFEDD5;
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+      --font-rtl: "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html[lang="ar"] {
+      --font-rtl: "IBM Plex Sans Arabic", "Vazirmatn", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-rtl);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.7;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body { background-color: var(--canvas); color: var(--ink); overflow-x: hidden; }
+    h1, h2, h3, h4, p, a, button, li, span, input, summary { letter-spacing: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; border: none; }
+
+    .num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .container { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+
+    /* Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 500;
+      padding-block: 11px;
+      padding-inline: 22px;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+      white-space: nowrap;
+    }
+    .btn-green { background-color: var(--primary); color: var(--ink); border: 1px solid #95dc7d; }
+    .btn-green:hover { background-color: var(--primary-hover); }
+    .btn-dark { background-color: var(--ink); color: var(--canvas); border: 1px solid var(--ink); }
+    .btn-outline { background-color: var(--canvas); color: var(--ink); border: 1px solid var(--outline); }
+    .btn-outline:hover { background-color: var(--neutral-50); }
+
+    /* Sticky Nav */
+    .nav {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background-color: rgba(254, 253, 251, 0.92);
+      backdrop-filter: blur(12px);
+      border-block-end: 1px solid var(--outline);
+    }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
+    .nav-start { display: flex; align-items: center; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 19px; color: var(--ink); }
+    .nav-links { display: flex; gap: 22px; list-style: none; font-size: 14px; color: var(--ink-muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-end { display: flex; align-items: center; gap: 8px; }
+
+    /* Hero with Symmetrical Floating Social Channel Tiles (Buffer 2025/2026 Signature) */
+    .hero-wrap {
+      position: relative;
+      padding-block: 76px 72px;
+      border-block-end: 1px solid var(--outline);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr minmax(0, 620px) 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+    .tile-wing {
+      display: grid;
+      grid-template-columns: repeat(2, 64px);
+      gap: 14px;
+      justify-content: center;
+    }
+    .float-tile {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      border: 1px solid var(--outline);
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      box-shadow: 0 6px 18px -10px rgba(33, 49, 48, 0.14);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease;
+      will-change: transform;
+    }
+    .float-tile--offset { margin-block-start: 22px; }
+    .float-tile--soft-green { background-color: #effce9; border-color: #cdeec1; }
+    .float-tile--soft-yellow { background-color: var(--pastel-yellow); }
+    .float-tile--soft-lilac { background-color: var(--pastel-lilac); }
+    .float-tile--soft-sky { background-color: var(--pastel-sky); }
+
+    .hero-center { text-align: center; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-block: 5px;
+      padding-inline: 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--neutral-50);
+      border: 1px solid var(--outline);
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-block-end: 20px;
+    }
+    .hero-dot { width: 8px; height: 8px; border-radius: 9999px; background-color: #4ade80; display: inline-block; }
+    .hero-center h1 {
+      font-size: clamp(34px, 5.4vw, 66px);
+      line-height: 1.22;
+      font-weight: 400;
+      color: var(--ink);
+      margin-block-end: 18px;
+    }
+    .hero-center p {
+      font-size: clamp(16px, 1.9vw, 18px);
+      line-height: 1.75;
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin-inline: auto;
+      margin-block-end: 28px;
+    }
+    .signup-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 470px;
+      margin-inline: auto;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline);
+      background-color: #ffffff;
+      box-shadow: 0 8px 24px -14px rgba(33, 49, 48, 0.12);
+    }
+    .signup-form input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      padding-inline: 16px;
+      direction: ltr;
+      text-align: start;
+    }
+    .signup-note { font-size: 13px; color: var(--ink-muted); margin-block-start: 12px; }
+
+    /* Interactive Workflow Tabs (Publish / Create / Engage / Analyze) */
+    .band { padding-block: 64px; border-block-end: 1px solid var(--outline); }
+    .band-head { text-align: center; max-width: 680px; margin-inline: auto; margin-block-end: 36px; }
+    .band-head h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.28; font-weight: 400; margin-block-end: 12px; }
+    .band-head p { font-size: 16px; color: var(--ink-muted); }
+
+    .pill-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-block-end: 28px; }
+    .tab-btn {
+      padding-block: 9px;
+      padding-inline: 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--outline);
+      background-color: var(--canvas);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: all 150ms ease;
+    }
+    .tab-btn.active { background-color: var(--ink); color: var(--canvas); border-color: var(--ink); }
+
+    .feature-stage {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--outline);
+      background-color: var(--neutral-50);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .stage-preview {
+      background-color: #ffffff;
+      border: 1px solid var(--outline);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--canvas);
+      border: 1px solid var(--outline);
+      font-size: 14px;
+    }
+    .status-pill {
+      font-size: 12px;
+      padding-block: 3px;
+      padding-inline: 10px;
+      border-radius: var(--radius-pill);
+      background-color: #effce9;
+      color: var(--ink);
+      border: 1px solid #cdeec1;
+    }
+
+    /* Calm Metrics & Creator Proof */
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .metric-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--outline);
+      background-color: #ffffff;
+      padding: 28px;
+    }
+    .metric-val { font-size: clamp(32px, 4vw, 46px); font-weight: 400; color: var(--ink); margin-block-end: 6px; }
+
+    /* 4-Tier Pricing Strip (with warm pastel accents per Buffer) */
+    .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .price-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--outline);
+      background-color: #ffffff;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .price-card--featured {
+      background-color: var(--neutral-50);
+      border-color: var(--ink);
+    }
+    .price-tag { font-size: 32px; font-weight: 400; color: var(--ink); }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .tile-wing { grid-template-columns: repeat(4, 56px); margin-block: 10px; }
+      .float-tile { width: 56px; height: 56px; }
+      .float-tile--offset { margin-block-start: 0; }
+      .feature-stage { grid-template-columns: 1fr; padding: 24px; }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 767px) {
+      .container { padding-inline: 16px; }
+      .nav-links, .hide-sm { display: none; }
+      .metrics-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .signup-form { flex-direction: column; border-radius: 18px; padding: 10px; }
+      .signup-form input { width: 100%; padding-block: 10px; text-align: center; }
+      .signup-form .btn { width: 100%; min-height: 44px; }
+      .btn { min-height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .float-tile { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-in">
+      <div class="nav-start">
+        <a href="#top" class="brand" aria-label="Buffer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <polygon points="12 3 21 7.5 12 12 3 7.5 12 3"/>
+            <polyline points="3 12 12 16.5 21 12"/>
+            <polyline points="3 16.5 12 21 21 16.5"/>
+          </svg>
+          <span class="mono" style="font-size:18px;font-weight:600;">Buffer</span>
+        </a>
+        <nav aria-label="منوی اصلی">
+          <ul class="nav-links">
+            <li><a href="#features" data-i18n="nav_feat">امکانات</a></li>
+            <li><a href="#channels" data-i18n="nav_chan">کانال‌ها</a></li>
+            <li><a href="#pricing" data-i18n="nav_price">تعرفه‌ها</a></li>
+            <li><a href="#features" data-i18n="nav_res">منابع</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="nav-end">
+        <button type="button" id="langToggle" class="btn btn-outline" style="padding-block:6px;padding-inline:13px;font-size:12px;">العربية</button>
+        <a href="#top" class="btn btn-outline hide-sm" style="padding-block:8px;padding-inline:16px;font-size:14px;" data-i18n="nav_login">ورود</a>
+        <a href="#top" class="btn btn-green" style="padding-block:8px;padding-inline:16px;font-size:14px;" data-i18n="nav_start">شروع رایگان</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero with Symmetrical Cursor-Following Channel Tiles -->
+    <section class="hero-wrap" id="heroStage">
+      <div class="container hero-grid">
+        <!-- Leading Wing -->
+        <div class="tile-wing" aria-hidden="true">
+          <div class="float-tile float-tile--soft-green" data-float="1.1">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </div>
+          <div class="float-tile float-tile--offset float-tile--soft-sky" data-float="0.8">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4l16 16M20 4L4 20"/></svg>
+          </div>
+          <div class="float-tile float-tile--soft-lilac" data-float="0.9">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div class="float-tile float-tile--offset float-tile--soft-yellow" data-float="1.2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+        </div>
+
+        <!-- Centered Message & Email Form -->
+        <div class="hero-center">
+          <span class="hero-badge">
+            <span class="hero-dot"></span>
+            <span data-i18n="badge">فضای کاری آرام‌تر و منعطف‌تر برای خالقان محتوا</span>
+          </span>
+          <h1 data-i18n="h1">فضای اجتماعی شما، بدون شلوغی و استرس.</h1>
+          <p data-i18n="p">ایده‌پردازی، زمان‌بندی انتشار، پاسخ به مخاطبان و تحلیل رشد همه کانال‌هایتان در یک فضای آرام و یکپارچه.</p>
+          <form class="signup-form" id="signupForm">
+            <input type="email" id="emailInput" placeholder="you@studio.com" aria-label="ایمیل کاری" required />
+            <button type="submit" class="btn btn-green" data-i18n="cta_hero">شروع رایگان</button>
+          </form>
+          <p class="signup-note" id="signupMsg" data-i18n="note">بدون نیاز به کارت بانکی · اتصال رایگان تا ۳ کانال اجتماعی</p>
+        </div>
+
+        <!-- Trailing Wing (Symmetrical) -->
+        <div class="tile-wing" aria-hidden="true">
+          <div class="float-tile float-tile--offset float-tile--soft-yellow" data-float="1.0">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div class="float-tile float-tile--soft-green" data-float="1.15">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l6-6 4 4 8-8"/><polyline points="15 7 21 7 21 13"/></svg>
+          </div>
+          <div class="float-tile float-tile--offset float-tile--soft-sky" data-float="0.85">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="float-tile float-tile--soft-lilac" data-float="1.05">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Product Pillars -->
+    <section class="band" id="features">
+      <div class="container">
+        <div class="band-head">
+          <h2 data-i18n="feat_h2">همه ابزارهایی که برای رشد ارگانیک لازم دارید</h2>
+          <p data-i18n="feat_p">بین انتشار، ایده‌پردازی، تعامل و تحلیل جابه‌جا شوید بدون اینکه در منوهای پیچیده گم شوید.</p>
+        </div>
+
+        <div class="pill-tabs">
+          <button type="button" class="tab-btn active" data-tab="publish" data-i18n="t_pub">زمان‌بندی انتشار</button>
+          <button type="button" class="tab-btn" data-tab="create" data-i18n="t_cre">فضای ایده‌پردازی</button>
+          <button type="button" class="tab-btn" data-tab="engage" data-i18n="t_eng">پاسخ به مخاطبان</button>
+          <button type="button" class="tab-btn" data-tab="analyze" data-i18n="t_ana">تحلیل رشد</button>
+        </div>
+
+        <div class="feature-stage">
+          <div>
+            <span class="mono" id="tabTag" style="font-size:12px;color:var(--ink-muted);margin-block-end:10px;">PUBLISH · SMART QUEUE</span>
+            <h3 id="tabTitle" style="font-size:28px;font-weight:400;line-height:1.35;margin-block-end:12px;" data-i18n="tab_pub_t">یک‌بار بسازید، در بهترین زمان روی همه کانال‌ها منتشر کنید.</h3>
+            <p id="tabDesc" style="font-size:15px;color:var(--ink-muted);margin-block-end:22px;" data-i18n="tab_pub_d">صف انتشار هوشمند به شما نشان می‌دهد کدام ساعت برای هر شبکه بالاترین تعامل را می‌آورد و پست‌ها را خودکار تنظیم می‌کند.</p>
+            <a href="#pricing" class="btn btn-dark" data-i18n="tab_cta">آزمایش رایگان این ابزار</a>
+          </div>
+          <div class="stage-preview">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-muted);">
+              <strong style="color:var(--ink);font-weight:500;" data-i18n="q_head">صف انتشار هفته جاری</strong>
+              <span class="num-ltr">3 / 3 Scheduled</span>
+            </div>
+            <div class="queue-item">
+              <span data-i18n="q1">معرفی سیستم طراحی راست‌به‌چپ نسخه ۲</span>
+              <span class="status-pill"><span class="num-ltr">10:30</span></span>
+            </div>
+            <div class="queue-item">
+              <span data-i18n="q2">رشته‌توییت نکات تایپوگرافی فارسی در وب</span>
+              <span class="status-pill"><span class="num-ltr">14:00</span></span>
+            </div>
+            <div class="queue-item">
+              <span data-i18n="q3">ویدیوی کوتاه پشت‌صحنه ساخت محصول</span>
+              <span class="status-pill"><span class="num-ltr">19:15</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creator Trust Metrics -->
+    <section class="band" id="channels">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val"><span class="num-ltr">200,000+</span></div>
+            <div style="font-size:15px;color:var(--ink-muted);" data-i18n="m1">خالق محتوا و کسب‌وکار فعال در هر ماه</div>
+          </div>
+          <div class="metric-card" style="background-color:var(--pastel-yellow);">
+            <div class="metric-val"><span class="num-ltr">11</span></div>
+            <div style="font-size:15px;color:var(--ink);" data-i18n="m2">شبکه اجتماعی متصل در یک تقویم واحد</div>
+          </div>
+          <div class="metric-card" style="background-color:#effce9;">
+            <div class="metric-val"><span class="num-ltr">10+ yrs</span></div>
+            <div style="font-size:15px;color:var(--ink);" data-i18n="m3">سابقه شفافیت و اعتماد در ابزارهای محتوا</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Strip -->
+    <section class="band" id="pricing" style="border-block-end:none;">
+      <div class="container">
+        <div class="band-head">
+          <h2 data-i18n="pr_h2">قیمت‌گذاری شفاف، هم‌قدم با رشد شما</h2>
+          <p data-i18n="pr_p">رایگان شروع کنید و هر زمان کانال‌های بیشتری اضافه کردید ارتقا دهید.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div>
+              <div style="font-size:16px;font-weight:500;margin-block-end:8px;" data-i18n="p1_n">رایگان</div>
+              <div class="price-tag"><span class="num-ltr">$0</span></div>
+              <p style="font-size:13px;color:var(--ink-muted);margin-block-start:8px;" data-i18n="p1_d">تا ۳ کانال، زمان‌بندی پایه و دستیار ایده.</p>
+            </div>
+            <a href="#top" class="btn btn-outline" style="width:100%;" data-i18n="nav_start">شروع رایگان</a>
+          </article>
+          <article class="price-card price-card--featured">
+            <div>
+              <div style="font-size:16px;font-weight:500;margin-block-end:8px;" data-i18n="p2_n">ضروری (Essentials)</div>
+              <div class="price-tag"><span class="num-ltr">$5</span> <span style="font-size:13px;color:var(--ink-muted);" data-i18n="per_ch">/ کانال</span></div>
+              <p style="font-size:13px;color:var(--ink-muted);margin-block-start:8px;" data-i18n="p2_d">تحلیل پیشرفته، صندوق تعامل و تقویم کامل.</p>
+            </div>
+            <a href="#top" class="btn btn-green" style="width:100%;" data-i18n="try_14">۱۴ روز تست رایگان</a>
+          </article>
+          <article class="price-card">
+            <div>
+              <div style="font-size:16px;font-weight:500;margin-block-end:8px;" data-i18n="p3_n">تیمی (Team)</div>
+              <div class="price-tag"><span class="num-ltr">$10</span> <span style="font-size:13px;color:var(--ink-muted);" data-i18n="per_ch">/ کانال</span></div>
+              <p style="font-size:13px;color:var(--ink-muted);margin-block-start:8px;" data-i18n="p3_d">اعضای نامحدود، جریان تایید محتوا و گزارش تیمی.</p>
+            </div>
+            <a href="#top" class="btn btn-outline" style="width:100%;" data-i18n="try_14">۱۴ روز تست رایگان</a>
+          </article>
+          <article class="price-card">
+            <div>
+              <div style="font-size:16px;font-weight:500;margin-block-end:8px;" data-i18n="p4_n">آژانس (Agency)</div>
+              <div class="price-tag"><span class="num-ltr">$100</span> <span style="font-size:13px;color:var(--ink-muted);" data-i18n="per_mo">/ ماه</span></div>
+              <p style="font-size:13px;color:var(--ink-muted);margin-block-start:8px;" data-i18n="p4_d">مدیریت ۱۰+ کانال مشتریان با دسترسی‌های مجزا.</p>
+            </div>
+            <a href="#top" class="btn btn-outline" style="width:100%;" data-i18n="try_14">۱۴ روز تست رایگان</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Verified Token Inspector -->
+    <div class="container" style="padding-block:0 44px;">
+      <details style="border:1px solid var(--outline);border-radius:12px;background:var(--neutral-50);">
+        <summary style="list-style:none;padding-block:13px;padding-inline:18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink-muted);">
+          <span data-i18n="spec_label">توکن‌های واقعی استخراج‌شده از brands/buffer/DESIGN.md (بازطراحی ۲۰۲۶)</span>
+          <span class="mono" style="font-size:11px;">TOKENS</span>
+        </summary>
+        <div style="padding-block:14px;padding-inline:18px;border-block-start:1px solid var(--outline);display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid var(--outline);background:#fff;font-size:12px;"><span style="width:9px;height:9px;border-radius:9999px;background:#FEFDFB;border:1px solid #ccc;display:inline-block;"></span><span class="num-ltr">surface #FEFDFB</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid var(--outline);background:#fff;font-size:12px;"><span style="width:9px;height:9px;border-radius:9999px;background:#B0EC9C;border:1px solid #95dc7d;display:inline-block;"></span><span class="num-ltr">primary #B0EC9C</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid var(--outline);background:#fff;font-size:12px;"><span style="width:9px;height:9px;border-radius:9999px;background:#213130;display:inline-block;"></span><span class="num-ltr">ink #213130</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid var(--outline);background:#fff;font-size:12px;"><span style="width:9px;height:9px;border-radius:9999px;background:#F1F1EA;border:1px solid #ccc;display:inline-block;"></span><span class="num-ltr">neutral-50 #F1F1EA</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid var(--outline);background:#fff;font-size:12px;"><span style="width:9px;height:9px;border-radius:9999px;background:#E4E3DD;display:inline-block;"></span><span class="num-ltr">outline #E4E3DD</span></span>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var STRINGS = {
+        fa: {
+          toggle: "العربية",
+          nav_feat: "امکانات",
+          nav_chan: "کانال‌ها",
+          nav_price: "تعرفه‌ها",
+          nav_res: "منابع",
+          nav_login: "ورود",
+          nav_start: "شروع رایگان",
+          badge: "فضای کاری آرام‌تر و منعطف‌تر برای خالقان محتوا",
+          h1: "فضای اجتماعی شما، بدون شلوغی و استرس.",
+          p: "ایده‌پردازی، زمان‌بندی انتشار، پاسخ به مخاطبان و تحلیل رشد همه کانال‌هایتان در یک فضای آرام و یکپارچه.",
+          cta_hero: "شروع رایگان",
+          note: "بدون نیاز به کارت بانکی · اتصال رایگان تا ۳ کانال اجتماعی",
+          feat_h2: "همه ابزارهایی که برای رشد ارگانیک لازم دارید",
+          feat_p: "بین انتشار، ایده‌پردازی، تعامل و تحلیل جابه‌جا شوید بدون اینکه در منوهای پیچیده گم شوید.",
+          t_pub: "زمان‌بندی انتشار",
+          t_cre: "فضای ایده‌پردازی",
+          t_eng: "پاسخ به مخاطبان",
+          t_ana: "تحلیل رشد",
+          tab_cta: "آزمایش رایگان این ابزار",
+          q_head: "صف انتشار هفته جاری",
+          q1: "معرفی سیستم طراحی راست‌به‌چپ نسخه ۲",
+          q2: "رشته‌توییت نکات تایپوگرافی فارسی در وب",
+          q3: "ویدیوی کوتاه پشت‌صحنه ساخت محصول",
+          m1: "خالق محتوا و کسب‌وکار فعال در هر ماه",
+          m2: "شبکه اجتماعی متصل در یک تقویم واحد",
+          m3: "سابقه شفافیت و اعتماد در ابزارهای محتوا",
+          pr_h2: "قیمت‌گذاری شفاف، هم‌قدم با رشد شما",
+          pr_p: "رایگان شروع کنید و هر زمان کانال‌های بیشتری اضافه کردید ارتقا دهید.",
+          p1_n: "رایگان",
+          p1_d: "تا ۳ کانال، زمان‌بندی پایه و دستیار ایده.",
+          p2_n: "ضروری (Essentials)",
+          p2_d: "تحلیل پیشرفته، صندوق تعامل و تقویم کامل.",
+          p3_n: "تیمی (Team)",
+          p3_d: "اعضای نامحدود، جریان تایید محتوا و گزارش تیمی.",
+          p4_n: "آژانس (Agency)",
+          p4_d: "مدیریت ۱۰+ کانال مشتریان با دسترسی‌های مجزا.",
+          per_ch: "/ کانال",
+          per_mo: "/ ماه",
+          try_14: "۱۴ روز تست رایگان",
+          spec_label: "توکن‌های واقعی استخراج‌شده از brands/buffer/DESIGN.md (بازطراحی ۲۰۲۶)"
+        },
+        ar: {
+          toggle: "فارسی",
+          nav_feat: "الميزات",
+          nav_chan: "القنوات",
+          nav_price: "الأسعار",
+          nav_res: "المصادر",
+          nav_login: "دخول",
+          nav_start: "ابدأ مجاناً",
+          badge: "مساحة عمل أكثر هدوءاً ومرونة لصنّاع المحتوى",
+          h1: "حضورك الاجتماعي، بلا فوضى أو توتر.",
+          p: "ولّد الأفكار، وجدول النشر، وتفاعل مع جمهورك، وحلل نمو جميع قنواتك من مكان واحد هادئ.",
+          cta_hero: "ابدأ مجاناً",
+          note: "بدون بطاقة ائتمان · ربط مجاني حتى ٣ قنوات اجتماعية",
+          feat_h2: "كل الأدوات التي تحتاجها للنمو الطبيعي",
+          feat_p: "انتقل بسلاسة بين النشر والأفكار والتفاعل والتحليلات دون قوائم معقدة.",
+          t_pub: "جدولة النشر",
+          t_cre: "مساحة الأفكار",
+          t_eng: "التفاعل والردود",
+          t_ana: "تحليلات النمو",
+          tab_cta: "جرّب هذه الأداة مجاناً",
+          q_head: "قائمة نشر هذا الأسبوع",
+          q1: "إطلاق نظام التصميم العربي الإصدار ٢",
+          q2: "سلسلة تغريدات حول الطباعة العربية على الويب",
+          q3: "مقطع قصير من كواليس بناء المنتج",
+          m1: "صانع محتوى وشركة نشطة شهرياً",
+          m2: "شبكة اجتماعية متصلة في تقويم واحد",
+          m3: "سنوات من الشفافية والثقة في أدوات المحتوى",
+          pr_h2: "تسعير واضح ينمو معك",
+          pr_p: "ابدأ مجاناً وقم بالترقية متى أضفت قنوات جديدة.",
+          p1_n: "مجاني",
+          p1_d: "حتى ٣ قنوات مع جدولة أساسية ومساعد أفكار.",
+          p2_n: "الأساسية (Essentials)",
+          p2_d: "تحليلات متقدمة وصندوق تفاعل وتقويم كامل.",
+          p3_n: "للفرق (Team)",
+          p3_d: "أعضاء غير محدودين وموافقات نشر وتقارير.",
+          p4_n: "للوكالات (Agency)",
+          p4_d: "إدارة أكثر من ١٠ قنوات للعملاء بصلاحيات مستقلة.",
+          per_ch: "/ قناة",
+          per_mo: "/ شهر",
+          try_14: "تجربة مجانية ١٤ يوماً",
+          spec_label: "رموز التصميم المستخرجة من brands/buffer/DESIGN.md (تحديث ٢٠٢٦)"
+        }
+      };
+
+      var TABS = {
+        publish: {
+          tag: "PUBLISH · SMART QUEUE",
+          fa_t: "یک‌بار بسازید، در بهترین زمان روی همه کانال‌ها منتشر کنید.",
+          fa_d: "صف انتشار هوشمند به شما نشان می‌دهد کدام ساعت برای هر شبکه بالاترین تعامل را می‌آورد و پست‌ها را خودکار تنظیم می‌کند.",
+          ar_t: "أنشئ مرة واحدة، وانشر في أفضل وقت عبر كل القنوات.",
+          ar_d: "تُظهر لك قائمة النشر الذكية أفضل ساعات التفاعل وتجدول منشوراتك تلقائياً."
+        },
+        create: {
+          tag: "CREATE · IDEA LIBRARY",
+          fa_t: "ایده‌های خام را به پست‌های آماده انتشار تبدیل کنید.",
+          fa_d: "همه یادداشت‌ها، لینک‌ها و پیش‌نویس‌های محتوا را در یک کتابخانه مرتب نگه دارید و هر زمان خواستید به تقویم بفرستید.",
+          ar_t: "حوّل الأفكار الأولية إلى منشورات جاهزة للنشر.",
+          ar_d: "احتفظ بكل ملاحظاتك ومسوداتك في مكتبة مرتبة وأرسلها إلى التقويم بضغطة واحدة."
+        },
+        engage: {
+          tag: "ENGAGE · UNIFIED INBOX",
+          fa_t: "هیچ کامنت یا سوال مهمی را از دست ندهید.",
+          fa_d: "پاسخ به دیدگاه‌های اینستاگرام، فیس‌بوک و لینکدین از یک صندوق آرام با تشخیص خودکار سوالات اولویت‌دار.",
+          ar_t: "لا تفوّت أي تعليق أو سؤال مهم من جمهورك.",
+          ar_d: "ردّ على تعليقات جميع القنوات من صندوق موحد هادئ مع إبراز الأسئلة المهمة."
+        },
+        analyze: {
+          tag: "ANALYZE · GROWTH INSIGHTS",
+          fa_t: "بفهمید کدام محتوا واقعاً مخاطب می‌آورد.",
+          fa_d: "گزارش‌های شفاف نرخ تعامل، رشد دنبال‌کنندگان و بهترین فرمت‌های محتوا بدون نمودارهای شلوغ و گیج‌کننده.",
+          ar_t: "اعرف أي محتوى يحقق نمواً حقيقياً لجمهورك.",
+          ar_d: "تقارير واضحة لمعدل التفاعل ونمو المتابعين وأفضل صيغ المحتوى بلا تعقيد."
+        }
+      };
+
+      var lang = "fa";
+      var activeTab = "publish";
+      var langBtn = document.getElementById("langToggle");
+      var tabTag = document.getElementById("tabTag");
+      var tabTitle = document.getElementById("tabTitle");
+      var tabDesc = document.getElementById("tabDesc");
+
+      function renderTab() {
+        var t = TABS[activeTab];
+        if (tabTag) tabTag.textContent = t.tag;
+        if (tabTitle) tabTitle.textContent = lang === "ar" ? t.ar_t : t.fa_t;
+        if (tabDesc) tabDesc.textContent = lang === "ar" ? t.ar_d : t.fa_d;
+      }
+
+      if (langBtn) {
+        langBtn.addEventListener("click", function () {
+          lang = lang === "fa" ? "ar" : "fa";
+          document.documentElement.lang = lang;
+          document.documentElement.dir = "rtl";
+          var dict = STRINGS[lang];
+          langBtn.textContent = dict.toggle;
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for (var i = 0; i < nodes.length; i++) {
+            var k = nodes[i].getAttribute("data-i18n");
+            if (dict[k]) nodes[i].textContent = dict[k];
+          }
+          renderTab();
+        });
+      }
+
+      var tabBtns = document.querySelectorAll("[data-tab]");
+      for (var j = 0; j < tabBtns.length; j++) {
+        tabBtns[j].addEventListener("click", function () {
+          for (var k = 0; k < tabBtns.length; k++) tabBtns[k].classList.remove("active");
+          this.classList.add("active");
+          activeTab = this.getAttribute("data-tab");
+          renderTab();
+        });
+      }
+
+      var form = document.getElementById("signupForm");
+      var msg = document.getElementById("signupMsg");
+      if (form && msg) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var em = document.getElementById("emailInput").value;
+          msg.textContent = lang === "ar"
+            ? "✓ تم إرسال رابط البدء المجاني إلى " + em
+            : "✓ لینک شروع رایگان به " + em + " ارسال شد.";
+          msg.style.color = "#15803d";
+        });
+      }
+
+      // Buffer's cursor-following floating tiles (respects prefers-reduced-motion)
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var stage = document.getElementById("heroStage");
+      var tiles = document.querySelectorAll("[data-float]");
+      if (!reduced && stage && tiles.length) {
+        stage.addEventListener("mousemove", function (e) {
+          var rect = stage.getBoundingClientRect();
+          var cx = rect.left + rect.width / 2;
+          var cy = rect.top + rect.height / 2;
+          var dx = (e.clientX - cx) / rect.width;
+          var dy = (e.clientY - cy) / rect.height;
+          for (var t = 0; t < tiles.length; t++) {
+            var factor = parseFloat(tiles[t].getAttribute("data-float")) || 1;
+            tiles[t].style.transform = "translate3d(" + (dx * 18 * factor).toFixed(1) + "px," + (dy * 14 * factor).toFixed(1) + "px,0)";
+          }
+        });
+        stage.addEventListener("mouseleave", function () {
+          for (var t = 0; t < tiles.length; t++) {
+            tiles[t].style.transform = "translate3d(0,0,0)";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

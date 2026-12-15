@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cursor — ویرایشگر کد مبتنی بر هوش مصنوعی (RTL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    html[lang="ar"] { font-family: "IBM Plex Sans Arabic", "Vazirmatn", system-ui, sans-serif; }
+    h1, h2, h3, h4, p, a, button, li, span, summary { letter-spacing: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; border: none; }
+    .num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
+    .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+    @media (max-width: 767px) { .container { padding-inline: 16px; } }
+    
+    :root { --bg:#f7f7f4; --card:#efeee8; --line:#e6e5e0; --ink:#26251e; --sec:#5a5852; --orange:#f54e00; }
+    body { background:var(--bg); color:var(--ink); }
+    .nav { border-block-end:1px solid var(--line); padding-block:14px; background:var(--bg); }
+    .nav-in { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:9999px; font-size:14px; font-weight:500; padding-block:9px; padding-inline:18px; }
+    .btn-ink { background:var(--ink); color:var(--bg); }
+    .btn-line { border:1px solid var(--line); background:var(--card); color:var(--ink); }
+    .hero { padding-block:64px 44px; }
+    .hero h1 { font-size:clamp(34px,5.4vw,60px); line-height:1.2; font-weight:600; max-width:780px; margin-block-end:16px; }
+    .hero p { font-size:18px; line-height:1.75; color:var(--sec); max-width:600px; margin-block-end:26px; }
+    .ide { background:#161614; color:#e6e5e0; border-radius:14px; border:1px solid #2d2c27; overflow:hidden; margin-block:32px 48px; }
+    .ide-top { display:flex; justify-content:space-between; align-items:center; padding:10px 16px; border-block-end:1px solid #2d2c27; font-size:12px; color:#a09c92; }
+    .ide-body { padding:20px; font-family:"Geist Mono",monospace; font-size:13px; line-height:1.8; direction:ltr; unicode-bidi:isolate; }
+    .diff-add { background:rgba(62,207,142,0.14); color:#86efac; padding-inline:6px; border-radius:4px; display:block; }
+    @media (max-width:767px) { .btn { min-height:44px; } }
+    
+  </style>
+</head>
+<body>
+
+    <header class="nav">
+      <div class="container nav-in">
+        <a href="#top" class="mono" style="font-size:16px;font-weight:700;">CURSOR</a>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" id="langToggle" class="btn btn-line" style="padding-block:5px;padding-inline:12px;font-size:12px;">العربية</button>
+          <a href="#ide" class="btn btn-ink" data-i18n="nav_dl">دانلود Cursor</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" class="container">
+      <section class="hero">
+        <span class="mono" style="font-size:12px;color:var(--orange);margin-block-end:12px;">AI CODE EDITOR · TAB &amp; AGENT</span>
+        <h1 data-i18n="h1">ویرایشگر کدی که کل پروژه شما را عمیقاً می‌شناسد.</h1>
+        <p data-i18n="p">با پیش‌بینی هوشمند چندخطی و عامل ویرایشگر کد، از ایده تا Pull Request نهایی را با آرامش و سرعت دوچندان جلو ببرید.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#ide" class="btn btn-ink" data-i18n="nav_dl">دانلود Cursor</a>
+          <a href="#ide" class="btn btn-line" data-i18n="cta2">مشاهده تعرفه‌ها</a>
+        </div>
+
+        <div class="ide" id="ide">
+          <div class="ide-top">
+            <span class="mono">src/components/Navbar.tsx</span>
+            <span class="mono" style="color:#f54e00;">Agent Diff · Tab to Accept</span>
+          </div>
+          <div class="ide-body">
+            <div>export function Navbar() &#123;</div>
+            <div style="color:#78756c;">-  return &lt;nav className="gap-4 px-4"&gt;...&lt;/nav&gt;;</div>
+            <div class="diff-add">+  return &lt;nav dir="rtl" className="ms-4 text-start tracking-normal"&gt;...&lt;/nav&gt;;</div>
+            <div>&#125;</div>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+    <div class="container" style="padding-block:0 36px;">
+      <details style="border:1px solid #e6e5e0;border-radius:8px;background:#efeee8;">
+        <summary style="list-style:none;padding-block:12px;padding-inline:18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#5a5852;">
+          <span data-i18n="spec_label">توکن‌های واقعی استخراج‌شده از brands/cursor/DESIGN.md</span>
+          <span class="mono" style="font-size:11px;">TOKENS</span>
+        </summary>
+        <div style="padding-block:14px;padding-inline:18px;border-block-start:1px solid #e6e5e0;display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid #e6e5e0;font-size:12px;color:#5a5852;"><span style="width:9px;height:9px;border-radius:9999px;background:#f7f7f4;border:1px solid #e6e5e0;display:inline-block;"></span><span class="num-ltr">canvas #f7f7f4</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid #e6e5e0;font-size:12px;color:#5a5852;"><span style="width:9px;height:9px;border-radius:9999px;background:#efeee8;border:1px solid #e6e5e0;display:inline-block;"></span><span class="num-ltr">card #efeee8</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid #e6e5e0;font-size:12px;color:#5a5852;"><span style="width:9px;height:9px;border-radius:9999px;background:#26251e;border:1px solid #e6e5e0;display:inline-block;"></span><span class="num-ltr">ink #26251e</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid #e6e5e0;font-size:12px;color:#5a5852;"><span style="width:9px;height:9px;border-radius:9999px;background:#f54e00;border:1px solid #e6e5e0;display:inline-block;"></span><span class="num-ltr">accent #f54e00</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid #e6e5e0;font-size:12px;color:#5a5852;"><span style="width:9px;height:9px;border-radius:9999px;background:#e6e5e0;border:1px solid #e6e5e0;display:inline-block;"></span><span class="num-ltr">border #e6e5e0</span></span>
+        </div>
+      </details>
+    </div>
+  <script>
+    (function () {
+      var STRINGS = {"fa": {"toggle": "العربية", "nav_dl": "دانلود Cursor", "h1": "ویرایشگر کدی که کل پروژه شما را عمیقاً می‌شناسد.", "p": "با پیش‌بینی هوشمند چندخطی و عامل ویرایشگر کد، از ایده تا Pull Request نهایی را با آرامش و سرعت دوچندان جلو ببرید.", "cta2": "مشاهده تعرفه‌ها", "spec_label": "توکن‌های واقعی استخراج‌شده از brands/cursor/DESIGN.md"}, "ar": {"toggle": "فارسی", "nav_dl": "تحميل Cursor", "h1": "محرر الشيفرة الذي يفهم مشروعك بالكامل.", "p": "مع الإكمال التلقائي متعدد الأسطر والوكيل البرمجي، انتقل من الفكرة إلى الإطلاق بسرعة وهدوء.", "cta2": "عرض الأسعار", "spec_label": "رموز التصميم المستخرجة من brands/cursor/DESIGN.md"}};
+      var lang = "fa";
+      var btn = document.getElementById("langToggle");
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.documentElement.dir = "rtl";
+        var dict = STRINGS[next];
+        if (btn && dict.toggle) btn.textContent = dict.toggle;
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var k = nodes[i].getAttribute("data-i18n");
+          if (dict[k]) nodes[i].textContent = dict[k];
+        }
+      }
+      if (btn) btn.addEventListener("click", function () { applyLang(lang === "fa" ? "ar" : "fa"); });
+      
+    })();
+  </script>
+</body>
+</html>

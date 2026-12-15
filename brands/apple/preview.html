@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple — نمایشگاه محصولات (RTL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    html[lang="ar"] { font-family: "IBM Plex Sans Arabic", "Vazirmatn", system-ui, sans-serif; }
+    h1, h2, h3, h4, p, a, button, li, span, summary { letter-spacing: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; border: none; }
+    .num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
+    .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+    @media (max-width: 767px) { .container { padding-inline: 16px; } }
+    
+    :root { --bg:#ffffff; --light:#f5f5f7; --dark:#000000; --ink:#1d1d1f; --sec:#6e6e73; --blue:#0071e3; --blue-hi:#0077ed; --line:rgba(0,0,0,0.08); }
+    body { background:var(--bg); color:var(--ink); }
+    .nav { position:sticky; inset-block-start:0; z-index:40; background:rgba(255,255,255,0.86); backdrop-filter:blur(16px); border-block-end:1px solid var(--line); }
+    .nav-in { display:flex; align-items:center; justify-content:space-between; min-height:48px; gap:12px; }
+    .nav-links { display:flex; gap:24px; list-style:none; font-size:13px; color:var(--ink); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:9999px; font-size:14px; padding-block:9px; padding-inline:20px; transition:all .15s; }
+    .btn-blue { background:var(--blue); color:#fff; border:1px solid var(--blue); }
+    .btn-blue:hover { background:var(--blue-hi); }
+    .btn-outline-blue { background:transparent; color:var(--blue); border:1px solid var(--blue); }
+    .btn-outline-light { background:transparent; color:#2997ff; border:1px solid #2997ff; }
+    .tile-hero { text-align:center; padding-block:68px 52px; padding-inline:20px; margin-block-end:12px; }
+    .tile-dark { background:var(--dark); color:#f5f5f7; }
+    .tile-light { background:var(--light); color:var(--ink); }
+    .tile-hero h1, .tile-hero h2 { font-size:clamp(34px,5.2vw,56px); line-height:1.2; font-weight:700; margin-block-end:10px; }
+    .tile-hero p { font-size:clamp(17px,2.2vw,22px); line-height:1.5; margin-block-end:22px; opacity:0.86; }
+    .tile-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; padding-inline:12px; margin-block-end:32px; }
+    .sub-tile { text-align:center; padding:48px 24px; border-radius:4px; }
+    .sub-tile h3 { font-size:28px; font-weight:700; margin-block-end:8px; }
+    .sub-tile p { font-size:16px; margin-block-end:18px; opacity:0.85; }
+    .device-art { max-width:320px; margin:28px auto 0; }
+    @media (max-width:767px) { .nav-links { display:none; } .tile-grid { grid-template-columns:1fr; padding-inline:0; } .btn { min-height:44px; } }
+    
+  </style>
+</head>
+<body>
+
+    <header class="nav">
+      <div class="container nav-in">
+        <a href="#top" style="display:inline-flex;align-items:center;gap:8px;font-weight:600;" aria-label="Apple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.07.08 2.15-.54 2.82-1.35"/></svg>
+          <span data-i18n="nav_store">فروشگاه</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#mac">Mac</a></li>
+          <li><a href="#ipad">iPad</a></li>
+          <li><a href="#top">iPhone</a></li>
+          <li><a href="#watch">Watch</a></li>
+        </ul>
+        <button type="button" id="langToggle" style="font-size:12px;padding-block:4px;padding-inline:10px;border-radius:9999px;border:1px solid var(--line);">العربية</button>
+      </div>
+    </header>
+    <main id="top">
+      <section class="tile-hero tile-dark">
+        <h1>iPhone 17 Pro</h1>
+        <p data-i18n="h1_sub">تیتانیوم. فوق‌العاده قدرتمند. طراحی‌شده برای هوش یکپارچه.</p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <a href="#mac" class="btn btn-blue" data-i18n="learn">بیشتر بدانید</a>
+          <a href="#mac" class="btn btn-outline-light" data-i18n="buy">خرید آنلاین</a>
+        </div>
+        <div class="device-art" aria-hidden="true">
+          <svg viewBox="0 0 320 120" fill="none">
+            <rect x="20" y="12" width="280" height="96" rx="22" fill="#161618" stroke="#3a3a3c" stroke-width="2"/>
+            <circle cx="72" cy="44" r="14" stroke="#6e6e73" stroke-width="2"/><circle cx="72" cy="78" r="14" stroke="#6e6e73" stroke-width="2"/><circle cx="106" cy="61" r="14" stroke="#6e6e73" stroke-width="2"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="tile-hero tile-light" id="mac">
+        <h2>MacBook Air</h2>
+        <p data-i18n="mac_sub">سبک در دست. بی‌رقیب در سرعت با تراشه <span class="num-ltr">M4</span>.</p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <a href="#ipad" class="btn btn-blue" data-i18n="learn">بیشتر بدانید</a>
+          <a href="#ipad" class="btn btn-outline-blue" data-i18n="buy">خرید آنلاین</a>
+        </div>
+      </section>
+
+      <section class="tile-grid">
+        <article class="sub-tile tile-light" id="ipad">
+          <h3>iPad Pro</h3>
+          <p data-i18n="ipad_sub">باریک‌ترین محصول اپل با نمایشگر <span class="num-ltr">Ultra Retina XDR</span>.</p>
+          <a href="#top" class="btn btn-blue" data-i18n="learn">بیشتر بدانید</a>
+        </article>
+        <article class="sub-tile tile-dark" id="watch">
+          <h3>Apple Watch Series 11</h3>
+          <p data-i18n="watch_sub">صفحه‌نمایش بزرگ‌تر، پایش دقیق‌تر سلامت.</p>
+          <a href="#top" class="btn btn-outline-light" data-i18n="buy">خرید آنلاین</a>
+        </article>
+      </section>
+    </main>
+    
+    <div class="container" style="padding-block:0 32px;">
+      <details style="border:1px solid rgba(0,0,0,0.08);border-radius:8px;background:#f5f5f7;">
+        <summary style="list-style:none;padding-block:12px;padding-inline:18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#6e6e73;">
+          <span data-i18n="spec_label">توکن‌های واقعی استخراج‌شده از brands/apple/DESIGN.md</span>
+          <span class="mono" style="font-size:11px;">TOKENS</span>
+        </summary>
+        <div style="padding-block:14px;padding-inline:18px;border-block-start:1px solid rgba(0,0,0,0.08);display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(0,0,0,0.08);font-size:12px;color:#6e6e73;"><span style="width:9px;height:9px;border-radius:9999px;background:#ffffff;border:1px solid rgba(0,0,0,0.08);display:inline-block;"></span><span class="num-ltr">canvas #ffffff</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(0,0,0,0.08);font-size:12px;color:#6e6e73;"><span style="width:9px;height:9px;border-radius:9999px;background:#f5f5f7;border:1px solid rgba(0,0,0,0.08);display:inline-block;"></span><span class="num-ltr">light-tile #f5f5f7</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(0,0,0,0.08);font-size:12px;color:#6e6e73;"><span style="width:9px;height:9px;border-radius:9999px;background:#000000;border:1px solid rgba(0,0,0,0.08);display:inline-block;"></span><span class="num-ltr">dark-tile #000000</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(0,0,0,0.08);font-size:12px;color:#6e6e73;"><span style="width:9px;height:9px;border-radius:9999px;background:#1d1d1f;border:1px solid rgba(0,0,0,0.08);display:inline-block;"></span><span class="num-ltr">ink #1d1d1f</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid rgba(0,0,0,0.08);font-size:12px;color:#6e6e73;"><span style="width:9px;height:9px;border-radius:9999px;background:#0071e3;border:1px solid rgba(0,0,0,0.08);display:inline-block;"></span><span class="num-ltr">accent #0071e3</span></span>
+        </div>
+      </details>
+    </div>
+  <script>
+    (function () {
+      var STRINGS = {"fa": {"toggle": "العربية", "nav_store": "فروشگاه", "h1_sub": "تیتانیوم. فوق‌العاده قدرتمند. طراحی‌شده برای هوش یکپارچه.", "learn": "بیشتر بدانید", "buy": "خرید آنلاین", "mac_sub": "سبک در دست. بی‌رقیب در سرعت با تراشه M4.", "ipad_sub": "باریک‌ترین محصول اپل با نمایشگر Ultra Retina XDR.", "watch_sub": "صفحه‌نمایش بزرگ‌تر، پایش دقیق‌تر سلامت.", "spec_label": "توکن‌های واقعی استخراج‌شده از brands/apple/DESIGN.md"}, "ar": {"toggle": "فارسی", "nav_store": "المتجر", "h1_sub": "تيتانيوم. قوة استثنائية. مصمم للذكاء المتكامل.", "learn": "اعرف المزيد", "buy": "اشترِ الآن", "mac_sub": "خفيف الحمل. فائق السرعة بشريحة M4.", "ipad_sub": "أنحف جهاز من آبل بشاشة Ultra Retina XDR.", "watch_sub": "شاشة أكبر ومتابعة أدق للصحة.", "spec_label": "رموز التصميم المستخرجة من brands/apple/DESIGN.md"}};
+      var lang = "fa";
+      var btn = document.getElementById("langToggle");
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.documentElement.dir = "rtl";
+        var dict = STRINGS[next];
+        if (btn && dict.toggle) btn.textContent = dict.toggle;
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var k = nodes[i].getAttribute("data-i18n");
+          if (dict[k]) nodes[i].textContent = dict[k];
+        }
+      }
+      if (btn) btn.addEventListener("click", function () { applyLang(lang === "fa" ? "ar" : "fa"); });
+      
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Figma — ابزار طراحی مشترک رابط کاربری (RTL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    html[lang="ar"] { font-family: "IBM Plex Sans Arabic", "Vazirmatn", system-ui, sans-serif; }
+    h1, h2, h3, h4, p, a, button, li, span, summary { letter-spacing: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: transparent; color: inherit; border: none; }
+    .num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-variant-numeric: tabular-nums; }
+    .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+    @media (max-width: 767px) { .container { padding-inline: 16px; } }
+    
+    :root { --bg:#ffffff; --ink:#000000; --sec:#333333; --line:#e6e6e6; --lime:#dceeb1; --lilac:#c5b0f4; --sand:#f4ecd6; --mint:#c8e6cd; }
+    body { background:var(--bg); color:var(--ink); }
+    .nav { border-block-end:1px solid var(--line); padding-block:14px; }
+    .nav-in { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:8px; font-size:14px; font-weight:600; padding-block:10px; padding-inline:18px; }
+    .btn-blk { background:#000; color:#fff; }
+    .btn-line { border:1.5px solid #000; background:#fff; color:#000; }
+    .hero { padding-block:60px 44px; }
+    .hero h1 { font-size:clamp(36px,5.6vw,64px); line-height:1.18; font-weight:700; max-width:820px; margin-block-end:18px; }
+    .hero p { font-size:18px; line-height:1.7; color:var(--sec); max-width:580px; margin-block-end:26px; }
+    .canvas-stage { border:1.5px solid #000; border-radius:16px; background:#f7f7f5; background-image:radial-gradient(#d4d4d4 1px, transparent 1px); background-size:18px 18px; padding:32px; position:relative; min-height:240px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-block:32px 48px; }
+    .art-block { border-radius:12px; padding:22px; border:1.5px solid #000; display:flex; flex-direction:column; justify-content:space-between; min-height:165px; }
+    .cursor-tag { display:inline-flex; align-items:center; gap:6px; padding-block:4px; padding-inline:10px; border-radius:9999px; font-size:12px; font-weight:600; color:#fff; width:fit-content; }
+    @media (max-width:767px) { .canvas-stage { grid-template-columns:1fr; padding:18px; } .btn { min-height:44px; } }
+    
+  </style>
+</head>
+<body>
+
+    <header class="nav">
+      <div class="container nav-in">
+        <a href="#top" class="mono" style="font-size:18px;font-weight:700;">Figma</a>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" id="langToggle" class="btn btn-line" style="padding-block:6px;padding-inline:12px;font-size:12px;">العربية</button>
+          <a href="#stage" class="btn btn-blk" data-i18n="nav_cta">شروع رایگان</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" class="container">
+      <section class="hero">
+        <h1 data-i18n="h1">با هم فکر کنید، طراحی کنید و محصول بسازید.</h1>
+        <p data-i18n="p">بوم طراحی زنده برای تیم‌های محصول و مهندسی — از وایرفریم تا دیزاین‌سیستم و تحویل دقیق کد در Dev Mode.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#stage" class="btn btn-blk" data-i18n="nav_cta">شروع رایگان</a>
+          <a href="#stage" class="btn btn-line" data-i18n="cta2">تماس با تیم فروش</a>
+        </div>
+
+        <div class="canvas-stage" id="stage">
+          <div class="art-block" style="background:var(--lime);">
+            <span class="cursor-tag" style="background:#0d99ff;" data-i18n="cur1">سارا · طراح UI</span>
+            <div>
+              <h2 style="font-size:20px;margin-block-end:6px;" data-i18n="b1_t">طراحی برداری و Auto Layout</h2>
+              <p style="font-size:13px;" data-i18n="b1_d">چیدمان هوشمند راست‌به‌چپ با کامپوننت‌های متغیر.</p>
+            </div>
+          </div>
+          <div class="art-block" style="background:var(--lilac);">
+            <span class="cursor-tag" style="background:#7b61ff;" data-i18n="cur2">آرش · مهندس فرانت‌اند</span>
+            <div>
+              <h2 style="font-size:20px;margin-block-end:6px;">Dev Mode</h2>
+              <p style="font-size:13px;" data-i18n="b2_d">خروجی دقیق CSS منطقی و توکن‌های متغیر برای کدنویسی.</p>
+            </div>
+          </div>
+          <div class="art-block" style="background:var(--sand);">
+            <span class="cursor-tag" style="background:#14ae5c;" data-i18n="cur3">نیما · مدیر محصول</span>
+            <div>
+              <h2 style="font-size:20px;margin-block-end:6px;">FigJam &amp; Slides</h2>
+              <p style="font-size:13px;" data-i18n="b3_d">طوفان فکری، نقشه جریان کاربر و ارائه تیمی روی یک بوم.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+    <div class="container" style="padding-block:0 36px;">
+      <details style="border:1px solid #e6e6e6;border-radius:8px;background:#f7f7f5;">
+        <summary style="list-style:none;padding-block:12px;padding-inline:18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#333333;">
+          <span data-i18n="spec_label">توکن‌های واقعی استخراج‌شده از brands/figma/DESIGN.md</span>
+          <span class="mono" style="font-size:11px;">TOKENS</span>
+        </summary>
+        <div style="padding-block:14px;padding-inline:18px;border-block-start:1px solid #e6e6e6;display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid #e6e6e6;font-size:12px;color:#333333;"><span style="width:9px;height:9px;border-radius:9999px;background:#ffffff;border:1px solid #e6e6e6;display:inline-block;"></span><span class="num-ltr">canvas #ffffff</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid #e6e6e6;font-size:12px;color:#333333;"><span style="width:9px;height:9px;border-radius:9999px;background:#000000;border:1px solid #e6e6e6;display:inline-block;"></span><span class="num-ltr">ink #000000</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid #e6e6e6;font-size:12px;color:#333333;"><span style="width:9px;height:9px;border-radius:9999px;background:#dceeb1;border:1px solid #e6e6e6;display:inline-block;"></span><span class="num-ltr">lime #dceeb1</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid #e6e6e6;font-size:12px;color:#333333;"><span style="width:9px;height:9px;border-radius:9999px;background:#c5b0f4;border:1px solid #e6e6e6;display:inline-block;"></span><span class="num-ltr">lilac #c5b0f4</span></span><span style="display:inline-flex;align-items:center;gap:6px;padding-block:5px;padding-inline:11px;border-radius:9999px;border:1px solid #e6e6e6;font-size:12px;color:#333333;"><span style="width:9px;height:9px;border-radius:9999px;background:#f4ecd6;border:1px solid #e6e6e6;display:inline-block;"></span><span class="num-ltr">sand #f4ecd6</span></span>
+        </div>
+      </details>
+    </div>
+  <script>
+    (function () {
+      var STRINGS = {"fa": {"toggle": "العربية", "nav_cta": "شروع رایگان", "h1": "با هم فکر کنید، طراحی کنید و محصول بسازید.", "p": "بوم طراحی زنده برای تیم‌های محصول و مهندسی — از وایرفریم تا دیزاین‌سیستم و تحویل دقیق کد در Dev Mode.", "cta2": "تماس با تیم فروش", "cur1": "سارا · طراح UI", "b1_t": "طراحی برداری و Auto Layout", "b1_d": "چیدمان هوشمند راست‌به‌چپ با کامپوننت‌های متغیر.", "cur2": "آرش · مهندس فرانت‌اند", "b2_d": "خروجی دقیق CSS منطقی و توکن‌های متغیر برای کدنویسی.", "cur3": "نیما · مدیر محصول", "b3_d": "طوفان فکری، نقشه جریان کاربر و ارائه تیمی روی یک بوم.", "spec_label": "توکن‌های واقعی استخراج‌شده از brands/figma/DESIGN.md"}, "ar": {"toggle": "فارسی", "nav_cta": "ابدأ مجاناً", "h1": "فكّروا وصمّموا وابنوا المنتج معاً.", "p": "لوحة تصميم حية لفرق المنتج والهندسة — من التخطيط الأولي حتى نظام التصميم وتسليم الشيفرة في Dev Mode.", "cta2": "تواصل مع المبيعات", "cur1": "سارة · مصممة واجهات", "b1_t": "التصميم المتجهي و Auto Layout", "b1_d": "تخطيط ذكي يدعم RTL مع مكونات ومتغيرات مرنة.", "cur2": "طارق · مهندس واجهات", "b2_d": "تصدير دقيق لخصائص CSS المنطقية ورموز التصميم.", "cur3": "كريم · مدير منتج", "b3_d": "العصف الذهني وتدفقات المستخدم والعروض التقديمية على لوحة واحدة.", "spec_label": "رموز التصميم المستخرجة من brands/figma/DESIGN.md"}};
+      var lang = "fa";
+      var btn = document.getElementById("langToggle");
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.documentElement.dir = "rtl";
+        var dict = STRINGS[next];
+        if (btn && dict.toggle) btn.textContent = dict.toggle;
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var k = nodes[i].getAttribute("data-i18n");
+          if (dict[k]) nodes[i].textContent = dict[k];
+        }
+      }
+      if (btn) btn.addEventListener("click", function () { applyLang(lang === "fa" ? "ar" : "fa"); });
+      
+    })();
+  </script>
+</body>
+</html>
